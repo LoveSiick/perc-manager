@@ -1,0 +1,8 @@
+perccli64.exe
+perccli64
+roles.json
+logs/
+__pycache__/
+*.bak*
+*.log
+metrics.jsonl

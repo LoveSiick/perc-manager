@@ -1,0 +1,1386 @@
+{
+ "_meta": {
+  "host": "DEMO-HOST",
+  "tool": "perccli64.exe 007.2313.0000.0000",
+  "note": "Dados de exemplo de uma PERC H730P com identificadores anonimizados."
+ },
+ "controller": {
+  "Controllers": [
+   {
+    "Command Status": {
+     "CLI Version": "007.2313.0000.0000 Mar 07, 2023",
+     "Operating system": "Windows 11",
+     "Controller": 0,
+     "Status": "Success",
+     "Description": "None"
+    },
+    "Response Data": {
+     "Basics": {
+      "Controller": 0,
+      "Model": "PERC H730P Adapter",
+      "Serial Number": "DEMOFAED",
+      "Current Controller Date/Time": "11/09/2026, 10:56:51",
+      "Current System Date/time": "11/09/2026, 09:56:51",
+      "SAS Address": "52cea72f34172ac3",
+      "PCI Address": "00:01:00:00",
+      "Mfg Date": "09/26/20",
+      "Rework Date": "09/26/20",
+      "Revision No": "A01"
+     },
+     "Version": {
+      "Firmware Package Build": "25.5.9.0001",
+      "Firmware Version": "4.300.00-8368",
+      "Bios Version": "6.33.01.0_4.19.08.00_0x0fc617e77d2fed5b59012c371e63c37a5f48c26120304",
+      "Ctrl-R Version": "5.18-0702",
+      "NVDATA Version": "3.1511.00-0028",
+      "Boot Block Version": "3.07.00.00-0003",
+      "Driver Name": "PercSas3.sys",
+      "Driver Version": "6.604.06.00"
+     },
+     "Bus": {
+      "Vendor Id": 4096,
+      "Device Id": 93,
+      "SubVendor Id": 4136,
+      "SubDevice Id": 8002,
+      "Host Interface": "PCI-E",
+      "Device Interface": "SAS-12G",
+      "Bus Number": 1,
+      "Device Number": 0,
+      "Function Number": 0,
+      "Domain ID": 0
+     },
+     "Pending Images in Flash": {
+      "Image name": "No pending images"
+     },
+     "Status": {
+      "Controller Status": "Optimal",
+      "Memory Correctable Errors": 0,
+      "Memory Uncorrectable Errors": 0,
+      "ECC Bucket Count": 0,
+      "Any Offline VD Cache Preserved": "No",
+      "BBU Status": 0,
+      "PD Firmware Download in progress": "No",
+      "Support PD Firmware Download": "Yes",
+      "Lock Key Assigned": "No",
+      "Failed to get lock key on bootup": "No",
+      "Lock key has not been backed up": "No",
+      "Bios was not detected during boot": "No",
+      "Controller must be rebooted to complete security operation": "No",
+      "A rollback operation is in progress": "No",
+      "At least one PFK exists in NVRAM": "No",
+      "SSC Policy is WB": "No",
+      "Controller has booted into safe mode": "No",
+      "Controller shutdown required": "No",
+      "Controller has booted into certificate provision mode": "No",
+      "Current Personality": "HBA-Mode "
+     },
+     "Supported Adapter Operations": {
+      "Rebuild Rate": "Yes",
+      "CC Rate": "Yes",
+      "BGI Rate ": "Yes",
+      "Reconstruct Rate": "Yes",
+      "Patrol Read Rate": "Yes",
+      "Alarm Control": "Yes",
+      "Cluster Support": "No",
+      "BBU": "Yes",
+      "Spanning": "No",
+      "Dedicated Hot Spare": "No",
+      "Revertible Hot Spares": "Yes",
+      "Foreign Config Import": "No",
+      "Self Diagnostic": "Yes",
+      "Allow Mixed Redundancy on Array": "No",
+      "Global Hot Spares": "No",
+      "Deny SCSI Passthrough": "No",
+      "Deny SMP Passthrough": "No",
+      "Deny STP Passthrough": "No",
+      "Support more than 8 Phys": "Yes",
+      "FW and Event Time in GMT": "No",
+      "Support Enhanced Foreign Import": "Yes",
+      "Support Enclosure Enumeration": "Yes",
+      "Support Allowed Operations": "Yes",
+      "Abort CC on Error": "Yes",
+      "Support Multipath": "Yes",
+      "Support Odd & Even Drive count in RAID1E": "No",
+      "Support Security": "No",
+      "Support Config Page Model": "Yes",
+      "Support the OCE without adding drives": "Yes",
+      "Support EKM": "No",
+      "Snapshot Enabled": "No",
+      "Support PFK": "No",
+      "Support PI": "No",
+      "Support Ld BBM Info": "No",
+      "Support Shield State": "Yes",
+      "Block SSD Write Disk Cache Change": "No",
+      "Support Suspend Resume BG ops": "Yes",
+      "Support Emergency Spares": "No",
+      "Support Set Link Speed": "Yes",
+      "Support Boot Time PFK Change": "No",
+      "Support SystemPD": "Yes",
+      "Disable Online PFK Change": "No",
+      "Support Perf Tuning": "Yes",
+      "Support SSD PatrolRead": "Yes",
+      "Real Time Scheduler": "No",
+      "Support Reset Now": "Yes",
+      "Support Emulated Drives": "Yes",
+      "Headless Mode": "Yes",
+      "Dedicated HotSpares Limited": "No",
+      "Point In Time Progress": "No",
+      "Extended LD": "Yes",
+      "Support Uneven span ": "Yes",
+      "Support Config Auto Balance": "No",
+      "Support Maintenance Mode": "No",
+      "Support Diagnostic results": "Yes",
+      "Support Ext Enclosure": "No",
+      "Support Sesmonitoring": "No",
+      "Support SecurityonJBOD": "No",
+      "Support ForceFlash": "No",
+      "Support DisableImmediateIO": "No",
+      "Support LargeIOSupport": "Yes",
+      "Support DrvActivityLEDSetting": "No",
+      "Support FlushWriteVerify": "No",
+      "Support CPLDUpdate": "No",
+      "Support ForceTo512e": "No",
+      "Support discardCacheDuringLDDelete": "No",
+      "Support JBOD Write cache": "Yes",
+      "Support Large QD Support": "No",
+      "Support Ctrl Info Extended": "No",
+      "Support IButton less": "No",
+      "Support AES Encryption Algorithm": "No",
+      "Support Encrypted MFC": "No",
+      "Support Snapdump": "No",
+      "Support Force Personality Change": "No",
+      "Support Dual Fw Image": "No",
+      "Support PSOC Update": "No",
+      "Support Secure Boot": "No",
+      "Support Debug Queue": "No",
+      "Support Least Latency Mode": "Yes",
+      "Support OnDemand Snapdump": "No",
+      "Support Clear Snapdump": "No",
+      "Support PHY current speed": "No",
+      "Support Lane current speed": "No",
+      "Support NVMe Width": "No",
+      "Support Lane DeviceType": "No",
+      "Support Extended Drive performance Monitoring": "No",
+      "Support NVMe Repair": "No",
+      "Support Platform Security": "No",
+      "Support None Mode Params": "No",
+      "Support Extended Controller Property": "No",
+      "Support Smart Poll Interval for DirectAttached": "No",
+      "Support Write Journal Pinning": "No",
+      "Support SMP Passthru with Port Number": "No",
+      "Support SnapDump Preboot Trace Buffer Toggle": "No",
+      "Support Parity Read Cache Bypass": "No",
+      "Support NVMe Init Error Device ConnectorIndex": "No",
+      "Support VolatileKey": "No",
+      "Support PSOC Part Information": "No"
+     },
+     "Supported PD Operations": {
+      "Force Online": "No",
+      "Force Offline": "Yes",
+      "Force Rebuild": "No",
+      "Deny Force Failed": "No",
+      "Deny Force Good/Bad": "No",
+      "Deny Missing Replace": "No",
+      "Deny Clear": "No",
+      "Deny Locate": "No",
+      "Support Power State": "Yes",
+      "Set Power State For Cfg": "No",
+      "Support T10 Power State": "Yes",
+      "Support Temperature": "Yes",
+      "NCQ": "No",
+      "Support Max Rate SATA": "No",
+      "Support Degraded Media": "No",
+      "Support Parallel FW Update": "No",
+      "Support Drive Crypto Erase": "Yes",
+      "Support SSD Wear Gauge": "No",
+      "Support Sanitize": "No",
+      "Support Extended Sanitize": "No"
+     },
+     "Supported VD Operations": {
+      "Read Policy": "Yes",
+      "Write Policy": "Yes",
+      "IO Policy": "Yes",
+      "Access Policy": "Yes",
+      "Disk Cache Policy": "Yes",
+      "Reconstruction": "Yes",
+      "Deny Locate": "No",
+      "Deny CC": "No",
+      "Allow Ctrl Encryption": "No",
+      "Enable LDBBM": "Yes",
+      "Support FastPath": "Yes",
+      "Performance Metrics": "Yes",
+      "Power Savings": "Yes",
+      "Support Powersave Max With Cache": "No",
+      "Support Breakmirror": "Yes",
+      "Support SSC WriteBack": "No",
+      "Support SSC Association": "No",
+      "Support VD Hide": "No",
+      "Support VD Cachebypass": "Yes",
+      "Support VD discardCacheDuringLDDelete": "No",
+      "Support VD Scsi Unmap": "No"
+     },
+     "HwCfg": {
+      "ChipRevision": " C0",
+      "BatteryFRU": "N/A",
+      "Front End Port Count": 0,
+      "Backend Port Count": 8,
+      "BBU": "Present",
+      "Alarm": "Absent",
+      "Serial Debugger": "Present",
+      "NVRAM Size": "32KB",
+      "Flash Size": "16MB",
+      "On Board Memory Size": "2048MB",
+      "CacheVault Flash Size": "4.000 GB",
+      "TPM": "Absent",
+      "Upgrade Key": "Absent",
+      "On Board Expander": "Absent",
+      "Temperature Sensor for ROC": "Present",
+      "Temperature Sensor for Controller": "Present",
+      "Upgradable CPLD": "Absent",
+      "Upgradable PSOC": "Absent",
+      "Current Size of CacheCade (GB)": 0,
+      "Current Size of FW Cache (MB)": 0,
+      "ROC temperature(Degree Celsius)": 41,
+      "Ctrl temperature(Degree Celsius)": 41
+     },
+     "Policies": {
+      "Policies Table": [
+       {
+        "Policy": "Predictive Fail Poll Interval",
+        "Current": "300 sec",
+        "Default": ""
+       },
+       {
+        "Policy": "Interrupt Throttle Active Count",
+        "Current": "16",
+        "Default": ""
+       },
+       {
+        "Policy": "Interrupt Throttle Completion",
+        "Current": "50 us",
+        "Default": ""
+       },
+       {
+        "Policy": "Rebuild Rate",
+        "Current": "30 %",
+        "Default": "30%"
+       },
+       {
+        "Policy": "PR Rate",
+        "Current": "30 %",
+        "Default": "30%"
+       },
+       {
+        "Policy": "BGI Rate",
+        "Current": "30 %",
+        "Default": "30%"
+       },
+       {
+        "Policy": "Check Consistency Rate",
+        "Current": "30 %",
+        "Default": "30%"
+       },
+       {
+        "Policy": "Reconstruction Rate",
+        "Current": "30 %",
+        "Default": "30%"
+       },
+       {
+        "Policy": "Cache Flush Interval",
+        "Current": "4s",
+        "Default": ""
+       }
+      ],
+      "Flush Time(Default)": "4s",
+      "Drive Coercion Mode": "128MB",
+      "Auto Rebuild": "On",
+      "Battery Warning": "On",
+      "ECC Bucket Size": 255,
+      "ECC Bucket Leak Rate (hrs)": 4,
+      "Restore Hot Spare on Insertion": "Off",
+      "Expose Enclosure Devices": "On",
+      "Maintain PD Fail History": "Off",
+      "Reorder Host Requests": "On",
+      "Auto detect BackPlane": "SGPIO/i2c SEP",
+      "Load Balance Mode": "Auto",
+      "Security Key Assigned": "Off",
+      "Disable Online Controller Reset": "Off",
+      "Use drive activity for locate": "Off"
+     },
+     "Boot": {
+      "BIOS Enumerate VDs": 1,
+      "Stop BIOS on Error": "Off",
+      "Delay during POST": 0,
+      "Spin Down Mode": "None",
+      "Enable Ctrl-R": "Yes",
+      "Enable Web BIOS": "No",
+      "Enable PreBoot CLI": "No",
+      "Enable BIOS": "Yes",
+      "Max Drives to Spinup at One Time": 4,
+      "Maximum number of direct attached drives to spin up in 1 min": 0,
+      "Delay Among Spinup Groups (sec)": 12,
+      "Allow Boot with Preserved Cache": "Off"
+     },
+     "High Availability": {
+      "Topology Type": "None",
+      "Cluster Permitted": "No",
+      "Cluster Active": "No"
+     },
+     "Defaults": {
+      "Phy Polarity": 0,
+      "Phy PolaritySplit": 0,
+      "Strip Size": "64 KB",
+      "Write Policy": "WB",
+      "Read Policy": "Adaptive",
+      "Cache When BBU Bad": "Off",
+      "Cached IO": "Off",
+      "VD PowerSave Policy": "Controller Defined",
+      "Default spin down time (mins)": 30,
+      "Coercion Mode": "128 MB",
+      "ZCR Config": "Unknown",
+      "Max Chained Enclosures": 4,
+      "Direct PD Mapping": "Yes",
+      "Restore Hot Spare on Insertion": "No",
+      "Expose Enclosure Devices": "Yes",
+      "Maintain PD Fail History": "No",
+      "Zero Based Enclosure Enumeration": "Yes",
+      "Disable Puncturing": "No",
+      "EnableLDBBM": "Yes",
+      "DisableHII": "No",
+      "Un-Certified Hard Disk Drives": "Allow",
+      "SMART Mode": "Mode 6",
+      "Enable LED Header": "No",
+      "LED Show Drive Activity": "Yes",
+      "Dirty LED Shows Drive Activity": "No",
+      "EnableCrashDump": "No",
+      "Disable Online Controller Reset": "No",
+      "Treat Single span R1E as R10": "Yes",
+      "Power Saving option": "Enabled",
+      "TTY Log In Flash": "Yes",
+      "Auto Enhanced Import": "No",
+      "BreakMirror RAID Support": "single span R1",
+      "Disable Join Mirror": "Yes",
+      "Enable Shield State": "No",
+      "Time taken to detect CME": "60 sec"
+     },
+     "Capabilities": {
+      "Supported Drives": "SAS, SATA",
+      "RAID Level Supported": "RAID00",
+      "Enable SystemPD": "Yes",
+      "Mix in Enclosure": "Allowed",
+      "Mix of SAS/SATA of HDD type in VD": "Not Allowed",
+      "Mix of SAS/SATA of SSD type in VD": "Not Allowed",
+      "Mix of SSD/HDD in VD": "Not Allowed",
+      "SAS Disable": "No",
+      "Max Arms Per VD": 0,
+      "Max Spans Per VD": 0,
+      "Max Arrays": 0,
+      "Max VD per array": 16,
+      "Max Number of VDs": 0,
+      "Max Parallel Commands": 928,
+      "Max SGE Count": 60,
+      "Max Data Transfer Size": "8192 sectors",
+      "Max Strips PerIO": 128,
+      "Max Configurable CacheCade Size(GB)": 0,
+      "Max Transportable DGs": 0,
+      "Enable Snapdump": "No",
+      "Enable SCSI Unmap": "Yes",
+      "Read cache bypass enabled for Parity RAID LDs": "No",
+      "FDE Drive Mix Support": "No",
+      "Min Strip Size": "64 KB",
+      "Max Strip Size": "1.000 MB"
+     },
+     "Scheduled Tasks": "NA",
+     "Security Protocol properties": {
+      "Security Protocol": "None"
+     },
+     "JBOD Drives": 6,
+     "JBOD LIST": [
+      {
+       "EID:Slt": " :0",
+       "DID": 0,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "838.362 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST900MM0006     ",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :2",
+       "DID": 2,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :3",
+       "DID": 3,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :5",
+       "DID": 5,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "2.728 TB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "HUS72403CLAR3000",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :6",
+       "DID": 6,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "2.728 TB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "HUS72403CLAR3000",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :7",
+       "DID": 7,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Physical Drives": 6,
+     "PD LIST": [
+      {
+       "EID:Slt": " :0",
+       "DID": 0,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "838.362 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST900MM0006     ",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :2",
+       "DID": 2,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :3",
+       "DID": 3,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :5",
+       "DID": 5,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "2.728 TB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "HUS72403CLAR3000",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :6",
+       "DID": 6,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "2.728 TB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "HUS72403CLAR3000",
+       "Sp": "U",
+       "Type": "-"
+      },
+      {
+       "EID:Slt": " :7",
+       "DID": 7,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "BBU_Info": [
+      {
+       "Model": "BBU",
+       "State": "Optimal",
+       "RetentionTime": "0 hour(s)",
+       "Temp": "26C",
+       "Mode": "-",
+       "MfgDate": "0/00/00"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "drives": {
+  "Controllers": [
+   {
+    "Command Status": {
+     "CLI Version": "007.2313.0000.0000 Mar 07, 2023",
+     "Operating system": "Windows 11",
+     "Controller": 0,
+     "Status": "Success",
+     "Description": "Show Drive Information Succeeded."
+    },
+    "Response Data": {
+     "Drive /c0/s0": [
+      {
+       "EID:Slt": " :0",
+       "DID": 0,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "838.362 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST900MM0006     ",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Drive /c0/s0 - Detailed Information": {
+      "Drive /c0/s0 State": {
+       "Shield Counter": 0,
+       "Media Error Count": 0,
+       "Other Error Count": 3,
+       "Drive Temperature": " 41C (105.80 F)",
+       "Predictive Failure Count": 0,
+       "S.M.A.R.T alert flagged by drive": "No"
+      },
+      "Drive /c0/s0 Device attributes": {
+       "SN": "DEMO14A0D6",
+       "Manufacturer Id": "SEAGATE ",
+       "Model Number": "ST900MM0006     ",
+       "NAND Vendor": "NA",
+       "WWN": "5000C53004B831DE",
+       "Firmware Revision": "LS0A",
+       "Firmware Release Number": "12178A0A",
+       "Raw size": "838.362 GB [0x68cb9e30 Sectors]",
+       "Coerced size": "837.750 GB [0x68b80000 Sectors]",
+       "Non Coerced size": "837.862 GB [0x68bb9e30 Sectors]",
+       "Device Speed": "6.0Gb/s",
+       "Link Speed": "6.0Gb/s",
+       "Write Cache": "Enabled",
+       "Logical Sector Size": "512B",
+       "Physical Sector Size": "512B",
+       "Connector Name": "00 x1"
+      },
+      "Drive /c0/s0 Policies/Settings": {
+       "Enclosure position": "",
+       "Connected Port Number": "2(path0) ",
+       "Sequence Number": 2,
+       "Commissioned Spare": "No",
+       "Emergency Spare": "No",
+       "Last Predictive Failure Event Sequence Number": 0,
+       "Successful diagnostics completion on": "N/A",
+       "FDE Type": "None",
+       "SED Capable": "No",
+       "SED Enabled": "No",
+       "Secured": "No",
+       "Cryptographic Erase Capable": "No",
+       "Sanitize Support": "Not supported",
+       "Locked": "No",
+       "Needs EKM Attention": "No",
+       "PI Eligible": "No",
+       "Certified": "Yes",
+       "Wide Port Capable": "No",
+       "Multipath": "No",
+       "Port Information": [
+        {
+         "Port": 0,
+         "Status": "Active",
+         "Linkspeed": "6.0Gb/s",
+         "SAS address": "0x5000f564a5dde7dd"
+        },
+        {
+         "Port": 1,
+         "Status": "Active",
+         "Linkspeed": "6.0Gb/s",
+         "SAS address": "0x0fc617e77d2fed5b59012c371e63c37a5f48c2"
+        }
+       ]
+      },
+      "Inquiry Data": "00 00 06 12 8b 00 10 02 53 45 41 47 41 54 45 20 53 54 39 30 30 4d 4d 30 30 30 36 20 20 20 20 20 4c 53 30 41 53 30 4e 32 4e 36 4d 54 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 63 29 20 32 30 31 33 20 53 65 61 67 61 74 65 20 41 6c 6c 20 "
+     },
+     "Drive /c0/s2": [
+      {
+       "EID:Slt": " :2",
+       "DID": 2,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Drive /c0/s2 - Detailed Information": {
+      "Drive /c0/s2 State": {
+       "Shield Counter": 0,
+       "Media Error Count": 0,
+       "Other Error Count": 3,
+       "Drive Temperature": " 39C (102.20 F)",
+       "Predictive Failure Count": 0,
+       "S.M.A.R.T alert flagged by drive": "No"
+      },
+      "Drive /c0/s2 Device attributes": {
+       "SN": "DEMO3C7EC1",
+       "Manufacturer Id": "SEAGATE ",
+       "Model Number": "ST600MM0069     ",
+       "NAND Vendor": "NA",
+       "WWN": "5000C57AD96C4965",
+       "Firmware Revision": "ST33",
+       "Firmware Release Number": "10318A33",
+       "Raw size": "558.911 GB [0x45dd2fb0 Sectors]",
+       "Coerced size": "558.375 GB [0x45cc0000 Sectors]",
+       "Non Coerced size": "558.411 GB [0x45cd2fb0 Sectors]",
+       "Device Speed": "12.0Gb/s",
+       "Link Speed": "12.0Gb/s",
+       "Write Cache": "Enabled",
+       "Logical Sector Size": "512B",
+       "Physical Sector Size": "512B",
+       "Connector Name": "00 x1"
+      },
+      "Drive /c0/s2 Policies/Settings": {
+       "Enclosure position": "",
+       "Connected Port Number": "5(path0) ",
+       "Sequence Number": 2,
+       "Commissioned Spare": "No",
+       "Emergency Spare": "No",
+       "Last Predictive Failure Event Sequence Number": 0,
+       "Successful diagnostics completion on": "N/A",
+       "FDE Type": "None",
+       "SED Capable": "No",
+       "SED Enabled": "No",
+       "Secured": "No",
+       "Cryptographic Erase Capable": "Yes",
+       "Sanitize Support": "Not supported",
+       "Locked": "No",
+       "Needs EKM Attention": "No",
+       "PI Eligible": "No",
+       "Certified": "Yes",
+       "Wide Port Capable": "No",
+       "Multipath": "No",
+       "Port Information": [
+        {
+         "Port": 0,
+         "Status": "Active",
+         "Linkspeed": "12.0Gb/s",
+         "SAS address": "0x50008f094d669c44"
+        },
+        {
+         "Port": 1,
+         "Status": "Active",
+         "Linkspeed": "12.0Gb/s",
+         "SAS address": "0x0fc617e77d2fed5b59012c371e63c37a5f48c2"
+        }
+       ]
+      },
+      "Inquiry Data": "00 00 06 12 8b 01 10 02 53 45 41 47 41 54 45 20 53 54 36 30 30 4d 4d 30 30 36 39 20 20 20 20 20 53 54 33 33 57 46 4a 34 32 36 31 46 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a2 0c 60 20 e0 04 60 04 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 63 29 20 32 30 31 38 20 53 65 61 67 61 74 65 20 41 6c 6c 20 "
+     },
+     "Drive /c0/s3": [
+      {
+       "EID:Slt": " :3",
+       "DID": 3,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Drive /c0/s3 - Detailed Information": {
+      "Drive /c0/s3 State": {
+       "Shield Counter": 0,
+       "Media Error Count": 0,
+       "Other Error Count": 3,
+       "Drive Temperature": " 38C (100.40 F)",
+       "Predictive Failure Count": 0,
+       "S.M.A.R.T alert flagged by drive": "No"
+      },
+      "Drive /c0/s3 Device attributes": {
+       "SN": "DEMO79AB81",
+       "Manufacturer Id": "SEAGATE ",
+       "Model Number": "ST600MM0069     ",
+       "NAND Vendor": "NA",
+       "WWN": "5000C5D8D44087E5",
+       "Firmware Revision": "ST33",
+       "Firmware Release Number": "10318A33",
+       "Raw size": "558.911 GB [0x45dd2fb0 Sectors]",
+       "Coerced size": "558.375 GB [0x45cc0000 Sectors]",
+       "Non Coerced size": "558.411 GB [0x45cd2fb0 Sectors]",
+       "Device Speed": "12.0Gb/s",
+       "Link Speed": "12.0Gb/s",
+       "Write Cache": "Enabled",
+       "Logical Sector Size": "512B",
+       "Physical Sector Size": "512B",
+       "Connector Name": "00 x1"
+      },
+      "Drive /c0/s3 Policies/Settings": {
+       "Enclosure position": "",
+       "Connected Port Number": "4(path0) ",
+       "Sequence Number": 2,
+       "Commissioned Spare": "No",
+       "Emergency Spare": "No",
+       "Last Predictive Failure Event Sequence Number": 0,
+       "Successful diagnostics completion on": "N/A",
+       "FDE Type": "None",
+       "SED Capable": "No",
+       "SED Enabled": "No",
+       "Secured": "No",
+       "Cryptographic Erase Capable": "Yes",
+       "Sanitize Support": "Not supported",
+       "Locked": "No",
+       "Needs EKM Attention": "No",
+       "PI Eligible": "No",
+       "Certified": "Yes",
+       "Wide Port Capable": "No",
+       "Multipath": "No",
+       "Port Information": [
+        {
+         "Port": 0,
+         "Status": "Active",
+         "Linkspeed": "12.0Gb/s",
+         "SAS address": "0x50005ca9f81f9231"
+        },
+        {
+         "Port": 1,
+         "Status": "Active",
+         "Linkspeed": "12.0Gb/s",
+         "SAS address": "0x0fc617e77d2fed5b59012c371e63c37a5f48c2"
+        }
+       ]
+      },
+      "Inquiry Data": "00 00 06 12 8b 01 10 02 53 45 41 47 41 54 45 20 53 54 36 30 30 4d 4d 30 30 36 39 20 20 20 20 20 53 54 33 33 57 46 4a 34 32 36 43 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a2 0c 60 20 e0 04 60 04 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 63 29 20 32 30 31 38 20 53 65 61 67 61 74 65 20 41 6c 6c 20 "
+     },
+     "Drive /c0/s5": [
+      {
+       "EID:Slt": " :5",
+       "DID": 5,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "2.728 TB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "HUS72403CLAR3000",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Drive /c0/s5 - Detailed Information": {
+      "Drive /c0/s5 State": {
+       "Shield Counter": 0,
+       "Media Error Count": 0,
+       "Other Error Count": 1,
+       "Drive Temperature": " 40C (104.00 F)",
+       "Predictive Failure Count": 0,
+       "S.M.A.R.T alert flagged by drive": "No"
+      },
+      "Drive /c0/s5 Device attributes": {
+       "SN": "DEMO659E1B        ",
+       "Manufacturer Id": "HITACHI ",
+       "Model Number": "HUS72403CLAR3000",
+       "NAND Vendor": "NA",
+       "WWN": "5000CC97FBF4C145",
+       "Firmware Revision": "C370",
+       "Firmware Release Number": "        ",
+       "Raw size": "2.728 TB [0x15d50a3b0 Sectors]",
+       "Coerced size": "2.728 TB [0x15d400000 Sectors]",
+       "Non Coerced size": "2.728 TB [0x15d40a3b0 Sectors]",
+       "Device Speed": "6.0Gb/s",
+       "Link Speed": "6.0Gb/s",
+       "Write Cache": "Enabled",
+       "Logical Sector Size": "512B",
+       "Physical Sector Size": "512B",
+       "Connector Name": "00 x1"
+      },
+      "Drive /c0/s5 Policies/Settings": {
+       "Enclosure position": "",
+       "Connected Port Number": "1(path0) ",
+       "Sequence Number": 2,
+       "Commissioned Spare": "No",
+       "Emergency Spare": "No",
+       "Last Predictive Failure Event Sequence Number": 0,
+       "Successful diagnostics completion on": "N/A",
+       "FDE Type": "None",
+       "SED Capable": "No",
+       "SED Enabled": "No",
+       "Secured": "No",
+       "Cryptographic Erase Capable": "No",
+       "Sanitize Support": "Not supported",
+       "Locked": "No",
+       "Needs EKM Attention": "No",
+       "PI Eligible": "No",
+       "Certified": "No",
+       "Wide Port Capable": "No",
+       "Multipath": "No",
+       "Port Information": [
+        {
+         "Port": 0,
+         "Status": "Active",
+         "Linkspeed": "6.0Gb/s",
+         "SAS address": "0x5000209444d2aa30"
+        },
+        {
+         "Port": 1,
+         "Status": "Active",
+         "Linkspeed": "6.0Gb/s",
+         "SAS address": "0x0fc617e77d2fed5b59012c371e63c37a5f48c2"
+        }
+       ]
+      },
+      "Inquiry Data": "00 00 06 12 9f 01 10 02 48 49 54 41 43 48 49 20 48 55 53 37 32 34 30 33 43 4c 41 52 33 30 30 30 43 33 37 30 50 39 4a 50 35 4d 53 57 20 20 20 20 00 00 00 00 00 00 00 00 44 47 31 31 38 30 33 33 32 36 38 20 20 30 30 35 30 35 30 35 39 36 50 57 52 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 43 29 20 48 47 53 54 2c 20 61 20 57 65 73 74 65 72 6e 20 44 69 "
+     },
+     "Drive /c0/s6": [
+      {
+       "EID:Slt": " :6",
+       "DID": 6,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "2.728 TB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "HUS72403CLAR3000",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Drive /c0/s6 - Detailed Information": {
+      "Drive /c0/s6 State": {
+       "Shield Counter": 0,
+       "Media Error Count": 0,
+       "Other Error Count": 1,
+       "Drive Temperature": " 41C (105.80 F)",
+       "Predictive Failure Count": 0,
+       "S.M.A.R.T alert flagged by drive": "No"
+      },
+      "Drive /c0/s6 Device attributes": {
+       "SN": "DEMO3481B2        ",
+       "Manufacturer Id": "HITACHI ",
+       "Model Number": "HUS72403CLAR3000",
+       "NAND Vendor": "NA",
+       "WWN": "5000CC2BB8E9D3B4",
+       "Firmware Revision": "C370",
+       "Firmware Release Number": "        ",
+       "Raw size": "2.728 TB [0x15d50a3b0 Sectors]",
+       "Coerced size": "2.728 TB [0x15d400000 Sectors]",
+       "Non Coerced size": "2.728 TB [0x15d40a3b0 Sectors]",
+       "Device Speed": "6.0Gb/s",
+       "Link Speed": "6.0Gb/s",
+       "Write Cache": "Enabled",
+       "Logical Sector Size": "512B",
+       "Physical Sector Size": "512B",
+       "Connector Name": "00 x1"
+      },
+      "Drive /c0/s6 Policies/Settings": {
+       "Enclosure position": "",
+       "Connected Port Number": "3(path0) ",
+       "Sequence Number": 2,
+       "Commissioned Spare": "No",
+       "Emergency Spare": "No",
+       "Last Predictive Failure Event Sequence Number": 0,
+       "Successful diagnostics completion on": "N/A",
+       "FDE Type": "None",
+       "SED Capable": "No",
+       "SED Enabled": "No",
+       "Secured": "No",
+       "Cryptographic Erase Capable": "No",
+       "Sanitize Support": "Not supported",
+       "Locked": "No",
+       "Needs EKM Attention": "No",
+       "PI Eligible": "No",
+       "Certified": "No",
+       "Wide Port Capable": "No",
+       "Multipath": "No",
+       "Port Information": [
+        {
+         "Port": 0,
+         "Status": "Active",
+         "Linkspeed": "6.0Gb/s",
+         "SAS address": "0x50000b7612e42f36"
+        },
+        {
+         "Port": 1,
+         "Status": "Active",
+         "Linkspeed": "6.0Gb/s",
+         "SAS address": "0x0fc617e77d2fed5b59012c371e63c37a5f48c2"
+        }
+       ]
+      },
+      "Inquiry Data": "00 00 06 12 9f 01 10 02 48 49 54 41 43 48 49 20 48 55 53 37 32 34 30 33 43 4c 41 52 33 30 30 30 43 33 37 30 50 39 4a 4a 4c 41 41 57 20 20 20 20 00 00 00 00 00 00 00 00 44 47 31 31 38 30 33 33 32 36 38 20 20 30 30 35 30 35 30 35 39 36 50 57 52 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 43 29 20 48 47 53 54 2c 20 61 20 57 65 73 74 65 72 6e 20 44 69 "
+     },
+     "Drive /c0/s7": [
+      {
+       "EID:Slt": " :7",
+       "DID": 7,
+       "State": "JBOD",
+       "DG": "-",
+       "Size": "558.911 GB",
+       "Intf": "SAS",
+       "Med": "HDD",
+       "SED": "N",
+       "PI": "N",
+       "SeSz": "512B",
+       "Model": "ST600MM0069     ",
+       "Sp": "U",
+       "Type": "-"
+      }
+     ],
+     "Drive /c0/s7 - Detailed Information": {
+      "Drive /c0/s7 State": {
+       "Shield Counter": 0,
+       "Media Error Count": 0,
+       "Other Error Count": 3,
+       "Drive Temperature": " 39C (102.20 F)",
+       "Predictive Failure Count": 0,
+       "S.M.A.R.T alert flagged by drive": "No"
+      },
+      "Drive /c0/s7 Device attributes": {
+       "SN": "DEMO7D1506",
+       "Manufacturer Id": "SEAGATE ",
+       "Model Number": "ST600MM0069     ",
+       "NAND Vendor": "NA",
+       "WWN": "5000C5EAB1A161B8",
+       "Firmware Revision": "ST33",
+       "Firmware Release Number": "10318A33",
+       "Raw size": "558.911 GB [0x45dd2fb0 Sectors]",
+       "Coerced size": "558.375 GB [0x45cc0000 Sectors]",
+       "Non Coerced size": "558.411 GB [0x45cd2fb0 Sectors]",
+       "Device Speed": "12.0Gb/s",
+       "Link Speed": "12.0Gb/s",
+       "Write Cache": "Enabled",
+       "Logical Sector Size": "512B",
+       "Physical Sector Size": "512B",
+       "Connector Name": "00 x1"
+      },
+      "Drive /c0/s7 Policies/Settings": {
+       "Enclosure position": "",
+       "Connected Port Number": "0(path0) ",
+       "Sequence Number": 2,
+       "Commissioned Spare": "No",
+       "Emergency Spare": "No",
+       "Last Predictive Failure Event Sequence Number": 0,
+       "Successful diagnostics completion on": "N/A",
+       "FDE Type": "None",
+       "SED Capable": "No",
+       "SED Enabled": "No",
+       "Secured": "No",
+       "Cryptographic Erase Capable": "Yes",
+       "Sanitize Support": "Not supported",
+       "Locked": "No",
+       "Needs EKM Attention": "No",
+       "PI Eligible": "No",
+       "Certified": "Yes",
+       "Wide Port Capable": "No",
+       "Multipath": "No",
+       "Port Information": [
+        {
+         "Port": 0,
+         "Status": "Active",
+         "Linkspeed": "12.0Gb/s",
+         "SAS address": "0x5000b62075e2c678"
+        },
+        {
+         "Port": 1,
+         "Status": "Active",
+         "Linkspeed": "12.0Gb/s",
+         "SAS address": "0x0fc617e77d2fed5b59012c371e63c37a5f48c2"
+        }
+       ]
+      },
+      "Inquiry Data": "00 00 06 12 8b 01 10 02 53 45 41 47 41 54 45 20 53 54 36 30 30 4d 4d 30 30 36 39 20 20 20 20 20 53 54 33 33 57 46 4a 34 32 37 4d 4e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a2 0c 60 20 e0 04 60 04 c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 63 29 20 32 30 31 38 20 53 65 61 67 61 74 65 20 41 6c 6c 20 "
+     }
+    }
+   }
+  ]
+ },
+ "bbu": {
+  "Controllers": [
+   {
+    "Command Status": {
+     "CLI Version": "007.2313.0000.0000 Mar 07, 2023",
+     "Operating system": "Windows 11",
+     "Controller": 0,
+     "Status": "Success",
+     "Description": "None"
+    },
+    "Response Data": {
+     "BBU_Info": [
+      {
+       "Property": "Type",
+       "Value": "BBU"
+      },
+      {
+       "Property": "Voltage",
+       "Value": "3897 mV"
+      },
+      {
+       "Property": "Current",
+       "Value": "0 mA"
+      },
+      {
+       "Property": "Temperature",
+       "Value": "26 C"
+      },
+      {
+       "Property": "Battery State",
+       "Value": "Optimal"
+      }
+     ],
+     "BBU_Firmware_Status": [
+      {
+       "Property": "Charging Status",
+       "Value": "None"
+      },
+      {
+       "Property": "Voltage",
+       "Value": "OK"
+      },
+      {
+       "Property": "Temperature",
+       "Value": "OK"
+      },
+      {
+       "Property": "Learn Cycle Requested",
+       "Value": "No"
+      },
+      {
+       "Property": "Learn Cycle Active",
+       "Value": "No"
+      },
+      {
+       "Property": "Learn Cycle Status",
+       "Value": "OK"
+      },
+      {
+       "Property": "Learn Cycle Timeout",
+       "Value": "No"
+      },
+      {
+       "Property": "I2C Errors Detected",
+       "Value": "No"
+      },
+      {
+       "Property": "Battery Pack Missing",
+       "Value": "No"
+      },
+      {
+       "Property": "Replacement required",
+       "Value": "No"
+      },
+      {
+       "Property": "Remaining Capacity Low",
+       "Value": "No"
+      },
+      {
+       "Property": "Periodic Learn Required",
+       "Value": "No"
+      },
+      {
+       "Property": "Transparent Learn",
+       "Value": "No"
+      },
+      {
+       "Property": "No space to cache offload",
+       "Value": "No"
+      },
+      {
+       "Property": "Pack is about to fail & should be replaced",
+       "Value": "No"
+      },
+      {
+       "Property": "Cache Offload premium feature required",
+       "Value": "No"
+      },
+      {
+       "Property": "Module microcode update required",
+       "Value": "No"
+      }
+     ],
+     "GasGaugeStatus": [
+      {
+       "Property": "GasGauge StatusCode",
+       "Value": "0x228"
+      },
+      {
+       "Property": "Fully Discharged",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Fully Charged",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Discharging",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Initialized",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Remaining Time Alarm",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Terminate Discharge Alarm",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Over Temperature",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Charging Terminated",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Over Charged",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Relative State of Charge",
+       "Value": "100%"
+      },
+      {
+       "Property": "Charger System State",
+       "Value": "Complete"
+      },
+      {
+       "Property": "Remaining Capacity",
+       "Value": 553
+      },
+      {
+       "Property": "Full Charge Capacity",
+       "Value": 556
+      },
+      {
+       "Property": "Is SOH Good",
+       "Value": "Yes"
+      },
+      {
+       "Property": "Battery backup charge time",
+       "Value": "0 hour(s)"
+      }
+     ],
+     "BBU_Capacity_Info": [
+      {
+       "Property": "Relative State of Charge",
+       "Value": "100%"
+      },
+      {
+       "Property": "Absolute State of charge",
+       "Value": "0%"
+      },
+      {
+       "Property": "Remaining Capacity",
+       "Value": "553 mAh"
+      },
+      {
+       "Property": "Full Charge Capacity",
+       "Value": "556 mAh"
+      },
+      {
+       "Property": "Run time to empty",
+       "Value": "Unavailable"
+      },
+      {
+       "Property": "Average time to empty",
+       "Value": "44 min"
+      },
+      {
+       "Property": "Average Time to full",
+       "Value": "Unavailable"
+      },
+      {
+       "Property": "Cycle Count",
+       "Value": "12"
+      },
+      {
+       "Property": "Max Error",
+       "Value": "0%"
+      },
+      {
+       "Property": "Remaining Capacity Alarm",
+       "Value": "0 mAh"
+      },
+      {
+       "Property": "Remaining Time Alarm",
+       "Value": "0 minutes(s)"
+      }
+     ],
+     "BBU_Design_Info": [
+      {
+       "Property": "Date of Manufacture",
+       "Value": "00/00/0"
+      },
+      {
+       "Property": "Design Capacity",
+       "Value": "460 mAh"
+      },
+      {
+       "Property": "Design Voltage",
+       "Value": "0 mV"
+      },
+      {
+       "Property": "Specification Info",
+       "Value": 0
+      },
+      {
+       "Property": "Serial Number",
+       "Value": 0
+      },
+      {
+       "Property": "Pack Stat Configuration",
+       "Value": "0"
+      },
+      {
+       "Property": "Manufacture Name",
+       "Value": "0x113"
+      },
+      {
+       "Property": "Device Name",
+       "Value": ""
+      },
+      {
+       "Property": "Device Chemistry",
+       "Value": ""
+      },
+      {
+       "Property": "Battery FRU",
+       "Value": "N/A"
+      },
+      {
+       "Property": "Transparent Learn",
+       "Value": 1
+      },
+      {
+       "Property": "App Data",
+       "Value": 1
+      },
+      {
+       "Property": "Module Version",
+       "Value": "0.6"
+      }
+     ],
+     "BBU_Properties": [
+      {
+       "Property": "Auto Learn Period",
+       "Value": "90d (7776000 seconds)"
+      },
+      {
+       "Property": "Learn Delay Interval",
+       "Value": "0 hour(s)"
+      },
+      {
+       "Property": "Auto-Learn Mode",
+       "Value": "Transparent"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "events": "seqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a10\nTime: Mon Nov  9 07:58:02 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000001\nClass: 0\nLocale: 0x20\nEvent Description: Firmware initialization started (PCI ID 005d/1000/1f42/1028)\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a11\nTime: Mon Nov  9 07:58:02 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c2000020c\nClass: 0\nLocale: 0x20\nEvent Description: Package version 25.5.9.0001\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a12\nTime: Mon Nov  9 07:58:10 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c200000f0\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c28\nEvent Description: Battery Present\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a13\nTime: Mon Nov  9 07:58:31 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c2000005b\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: PD inserted: 00(e0xff/s0)\nEvent Data:\n===========\nDevice ID: 0\nEnclosure Index: 255\nSlot Number: 0\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a14\nTime: Mon Nov  9 07:58:31 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c2000005b\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: PD inserted: 02(e0xff/s2)\nEvent Data:\n===========\nDevice ID: 2\nEnclosure Index: 255\nSlot Number: 2\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a15\nTime: Mon Nov  9 07:58:40 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000044\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c28\nEvent Description: Time established as 11/09/26 10:58:40; (37 seconds since power on)\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a16\nTime: Mon Nov  9 07:59:12 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000147\nClass: 0\nLocale: 0x20\nEvent Description: Host driver is loaded and operational\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a17\nTime: Mon Nov  9 08:20:45 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000071\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Unexpected sense: PD 03(e0xff/s3) Path 50005ca9f81f9231, CDB: 4d 00 4d 00 00 00 00 00 20 00, Sense: 5/24/00\nEvent Data:\n===========\nDevice ID: 3\nEnclosure Index: 255\nSlot Number: 3\nCDB Length: 10\nCDB Data:\n004d 0000 004d 0000 0000 0000 0000 0000 0020 0000\nSense Length: 18\nSense Data:\n0070 0000 0005 0000 0000 0000 0000 000a 0000 0000 0000 0000 0024 0000 0000 0000 0000 0000\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a18\nTime: Mon Nov  9 08:41:03 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000071\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Unexpected sense: PD 05(e0xff/s5) Path 5000209444d2aa30, CDB: 28 00 0a 3f 21 08 00 00 08 00, Sense: 6/29/00\nEvent Data:\n===========\nDevice ID: 5\nEnclosure Index: 255\nSlot Number: 5\nCDB Length: 10\nCDB Data:\n0028 0000 000a 003f 0021 0008 0000 0000 0008 0000\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a19\nTime: Mon Nov  9 09:02:17 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c200000a2\nClass: 1\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Command timeout on PD 07(e0xff/s7) Path 5000b62075e2c678, CDB: 2a 00 1c 4d 22 00 00 01 00 00\nEvent Data:\n===========\nDevice ID: 7\nEnclosure Index: 255\nSlot Number: 7\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a1a\nTime: Mon Nov  9 09:02:18 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c2000010c\nClass: 1\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Reset on PD 07(e0xff/s7) Path 5000b62075e2c678\nEvent Data:\n===========\nDevice ID: 7\nEnclosure Index: 255\nSlot Number: 7\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a1b\nTime: Mon Nov  9 09:15:00 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000027\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Patrol Read started\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a1c\nTime: Mon Nov  9 09:30:44 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000071\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Unexpected sense: PD 02(e0xff/s2) Path 50008f094d669c44, CDB: 28 00 00 01 3c 80 00 00 80 00, Sense: 3/11/00\nEvent Data:\n===========\nDevice ID: 2\nEnclosure Index: 255\nSlot Number: 2\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a1d\nTime: Mon Nov  9 09:31:02 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000110\nClass: 1\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Corrected medium error during recovery on PD 02(e0xff/s2) at 13c80\nEvent Data:\n===========\nDevice ID: 2\nEnclosure Index: 255\nSlot Number: 2\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a1e\nTime: Mon Nov  9 09:40:00 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c200000c3\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c28\nEvent Description: Battery temperature is normal\nEvent Data:\n===========\nNone\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a1f\nTime: Mon Nov  9 09:44:12 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000072\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: State change on PD 06(e0xff/s6) from UNCONFIGURED_GOOD(0) to JBOD(40)\nEvent Data:\n===========\nDevice ID: 6\nEnclosure Index: 255\nSlot Number: 6\nPrevious state: 0\nNew state: 64\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a20\nTime: Mon Nov  9 09:50:31 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c2000005a\nClass: 2\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: PD removed: 04(e0xff/s4)\nEvent Data:\n===========\nDevice ID: 4\nEnclosure Index: 255\nSlot Number: 4\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a21\nTime: Mon Nov  9 09:52:09 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c2000005a\nClass: 2\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: PD removed: 01(e0xff/s1)\nEvent Data:\n===========\nDevice ID: 1\nEnclosure Index: 255\nSlot Number: 1\n\nseqNum: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20004a22\nTime: Mon Nov  9 09:55:40 2026\n\nCode: 0x0fc617e77d2fed5b59012c371e63c37a5f48c20000028\nClass: 0\nLocale: 0x0fc617e77d2fed5b59012c371e63c37a5f48c22\nEvent Description: Patrol Read complete\nEvent Data:\n===========\nNone\n"
+}

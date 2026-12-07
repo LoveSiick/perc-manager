@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERC Manager · H730P</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='3' fill='%230a1220' stroke='%230a84ff' stroke-width='2'/%3E%3Ccircle cx='9' cy='16' r='2.4' fill='%2334d399'/%3E%3Crect x='14' y='14' width='11' height='4' rx='1' fill='%230a84ff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b11; --bg2:#0b1119; --panel:#0f1620; --panel2:#131c28; --line:#1d2a3a; --line2:#26364a;
+  --txt:#dce6f2; --mut:#8193a8; --dim:#56677c;
+  --blue:#0a84ff; --dell:#0076ce; --cyan:#38bdf8; --green:#34d399; --amber:#fbbf24; --orange:#fb923c; --red:#f43f5e; --violet:#a78bfa;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"Courier New",monospace;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 600px at 70% -10%,#0d2038 0%,transparent 60%),var(--bg);color:var(--txt);
+  font:13px/1.4 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#223247;border-radius:6px;border:2px solid var(--bg)}
+.app{display:grid;grid-template-rows:auto auto auto 1fr;height:100vh}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid var(--line);background:linear-gradient(#0c131d,#0a1018)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px}
+.brand .logo{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--dell),#00468a);display:grid;place-items:center;box-shadow:0 0 0 1px #2a6db5 inset,0 4px 14px #0076ce55}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:11px;letter-spacing:0}
+.src{font:600 10.5px var(--mono);padding:3px 8px;border-radius:20px;border:1px solid;letter-spacing:.6px}
+.src.live{color:var(--green);border-color:#1f6b52;background:#0c2a20}
+.src.demo{color:var(--amber);border-color:#6b5520;background:#2a210b}
+.src.off{color:var(--red);border-color:#6b2030;background:#2a0b12}
+.spacer{flex:1}
+.upd{color:var(--mut);font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;transition:.15s}
+.btn:hover{border-color:#3a5576;background:#18243a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(#0a84ff,#0068d6);border-color:#2b8fff;color:#fff}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.danger{background:linear-gradient(#e11d48,#be123c);border-color:#f43f5e;color:#fff}
+.btn.ghost{background:transparent}
+.spin{display:inline-block}.spinning .spin{animation:rot 0.9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;color:var(--mut)}
+.switch input{display:none}
+.switch .tg{width:34px;height:19px;border-radius:20px;background:#253246;position:relative;transition:.2s}
+.switch .tg:after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#8aa0b8;transition:.2s}
+.switch input:checked+.tg{background:#0a5bb8}.switch input:checked+.tg:after{left:17px;background:#fff}
+.cd{font:600 11px var(--mono);color:var(--cyan);min-width:24px}
+
+/* ---------- controller header ---------- */
+.ctrl{display:grid;grid-template-columns:1.5fr repeat(6,1fr);gap:10px;padding:12px 18px}
+.tile{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0;position:relative;overflow:hidden}
+.tile .k{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:6px}
+.tile .v{font-size:17px;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .s{color:var(--mut);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.main .v{font-size:19px}
+.tile.main:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--dell)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--dim)}
+.ok{color:var(--green)}.warn{color:var(--amber)}.crit{color:var(--red)}.info{color:var(--cyan)}
+.dot.ok{background:var(--green);box-shadow:0 0 8px var(--green)}.dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}.dot.crit{background:var(--red);box-shadow:0 0 8px var(--red)}
+.mbar{height:5px;border-radius:4px;background:#1a2534;margin-top:7px;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:4px;transition:width .6s}
+
+/* ---------- alerts + tabs ---------- */
+.subbar{display:flex;align-items:center;gap:10px;padding:0 18px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px}
+.tab{padding:10px 16px;border:0;background:none;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;font-weight:600}
+.tab:hover{color:var(--txt)}
+.tab.on{color:var(--txt);border-bottom-color:var(--blue)}
+.tab .cnt{font:600 10px var(--mono);background:#1f2c3d;border-radius:10px;padding:1px 6px;margin-left:6px;color:var(--mut)}
+.tab .cnt.crit{background:#4a1220;color:#ffb3c1}.tab .cnt.warn{background:#3d300c;color:#fde68a}
+.banner{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 0 8px}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:20px;border:1px solid var(--line2);background:#101926;color:var(--mut);white-space:nowrap}
+.chip.warn{border-color:#6b5520;color:#fde68a;background:#211a09}.chip.crit{border-color:#6b2030;color:#fecdd3;background:#22090f}.chip.info{border-color:#1b4b6b;color:#bae6fd;background:#0a1a26}
+
+.content{overflow:auto;padding:16px 18px 24px}
+.view{display:none}.view.on{display:block}
+
+/* ---------- chassis ---------- */
+.chassis{position:relative;border-radius:14px;padding:16px 46px 14px;
+  background:linear-gradient(180deg,#1b2430 0%,#121923 40%,#0e141c 100%);
+  border:1px solid #2a3646;box-shadow:0 1px 0 #3a4859 inset,0 20px 40px #0008}
+.chassis:before,.chassis:after{content:"";position:absolute;top:10px;bottom:10px;width:30px;border-radius:8px;
+  background:repeating-linear-gradient(0deg,#0c1118 0 3px,#18212d 3px 6px);border:1px solid #263243}
+.chassis:before{left:8px}.chassis:after{right:8px}
+.chassis-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--mut);font:600 11px var(--mono);letter-spacing:1.2px}
+.chassis-h .pl{color:#aab9cb}
+.chassis-h .sp{flex:1;height:1px;background:linear-gradient(90deg,#2a3646,transparent)}
+.bays{display:grid;grid-template-columns:repeat(8,minmax(138px,1fr));gap:9px}
+@media (max-width:1240px){.bays{grid-template-columns:repeat(4,1fr)}.ctrl{grid-template-columns:repeat(4,1fr)}.tile.main{grid-column:span 2}}
+
+.caddy{position:relative;border-radius:9px;padding:8px 9px 0;display:flex;flex-direction:column;min-height:446px;
+  background:linear-gradient(180deg,#1a2330,#121a25 30%,#0f1620);border:1px solid #2b3849;
+  box-shadow:0 1px 0 #3b4a5e inset,0 6px 16px #0007;transition:box-shadow .3s,border-color .3s,transform .15s}
+.caddy:hover{border-color:#3c5170}
+.caddy.st-warn{border-color:#6d561c}.caddy.st-crit{border-color:#7a2133;box-shadow:0 0 0 1px #7a213355,0 0 22px #f43f5e2e}
+.caddy.locating{border-color:var(--cyan);animation:locglow 1s ease-in-out infinite}
+@keyframes locglow{0%,100%{box-shadow:0 0 0 1px #38bdf855,0 0 8px #38bdf833}50%{box-shadow:0 0 0 2px #38bdf8,0 0 30px #38bdf888}}
+.caddy.busy:after{content:"";position:absolute;inset:0;border-radius:9px;background:#05080ccc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%2338bdf8' stroke-width='3' stroke-dasharray='60 30'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 20 20' to='360 20 20' dur='0.9s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/svg%3E") center/42px no-repeat}
+.c-top{display:flex;align-items:center;justify-content:space-between}
+.slotno{font:700 11px var(--mono);color:#9fb0c4;letter-spacing:1px;background:#0b1118;border:1px solid #263243;padding:2px 7px;border-radius:5px}
+.leds{display:flex;gap:6px;align-items:center}
+.led{width:9px;height:9px;border-radius:50%;background:#1d2733;border:1px solid #0006;display:inline-block}
+.led.g{background:#34d399;box-shadow:0 0 6px #34d399,0 0 12px #34d39988}
+.led.a{background:#fbbf24;box-shadow:0 0 6px #fbbf24,0 0 12px #fbbf2488}
+.led.r{background:#f43f5e;box-shadow:0 0 6px #f43f5e,0 0 12px #f43f5e88;animation:blink 1.2s steps(2) infinite}
+.led.w{background:#cbd5e1;box-shadow:0 0 5px #cbd5e1aa}
+.led.b{background:#38bdf8;box-shadow:0 0 8px #38bdf8,0 0 16px #38bdf8;animation:blink .5s steps(2) infinite}
+.led.act.g{animation:flick 2.8s infinite}
+@keyframes blink{50%{opacity:.12;box-shadow:none}}
+@keyframes flick{0%,100%{opacity:1}92%{opacity:1}94%{opacity:.35}96%{opacity:1}}
+.grille{height:34px;margin:8px -2px 8px;border-radius:5px;border:1px solid #233041;
+  background:radial-gradient(circle at 3px 3px,#05080c 1.6px,transparent 1.9px) 0 0/7px 7px,linear-gradient(#1b2532,#141c27)}
+.cap{font-size:25px;font-weight:700;letter-spacing:-.5px;line-height:1.05}
+.cap small{font-size:13px;color:var(--mut);font-weight:600;margin-left:2px}
+.model{font:600 11.5px var(--mono);color:#cfe0f3;margin-top:4px;word-break:break-all}
+.vendor{font-size:10.5px;color:var(--mut)}
+.sn{font:10.5px var(--mono);color:var(--mut);margin-top:3px;word-break:break-all}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.tag{font:600 10px var(--mono);padding:2px 6px;border-radius:4px;background:#17212e;border:1px solid #263346;color:#a9bad0}
+.tag.state-ok{background:#0b2a1f;border-color:#1f6b52;color:#6ee7b7}
+.tag.state-idle{background:#0e1d2b;border-color:#24506f;color:#93c5fd}
+.tag.state-warn{background:#2a210b;border-color:#6b5520;color:#fde68a}
+.tag.state-crit{background:#2a0b12;border-color:#7a2133;color:#fecdd3}
+.kv{display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;color:var(--mut)}
+.kv b{color:var(--txt);font-weight:600}
+.tbar{height:6px;background:#1a2534;border-radius:4px;overflow:hidden;margin-top:3px;position:relative}
+.tbar i{display:block;height:100%;border-radius:4px;transition:width .6s}
+.cnts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:9px}
+.cnts div{background:#0b1118;border:1px solid #1f2b3a;border-radius:6px;text-align:center;padding:4px 0 3px}
+.cnts b{display:block;font:700 14px var(--mono)}
+.cnts span{font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.cnts .nz-w b{color:var(--amber)}.cnts .nz-c b{color:var(--red)}.cnts .nz-i b{color:#9fb0c4}
+.c-act{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:auto;padding-top:10px}
+.ib{color:#b9c9dc;height:34px;border-radius:7px;border:1px solid #2a3a50;background:#152031;cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.15s}
+.ib:hover{background:#1c2c44;border-color:#3f5f88}
+.ib.on{color:#7dd3fc;background:#0d3a57;border-color:var(--cyan);box-shadow:0 0 10px #38bdf866}
+.ib:disabled{opacity:.35;cursor:not-allowed}
+.handle{height:22px;margin:9px -9px 0;border-top:1px solid #253244;border-radius:0 0 9px 9px;
+  background:linear-gradient(#18212d,#0e141c);display:flex;align-items:center;justify-content:center}
+.handle:before{content:"";width:46%;height:6px;border-radius:4px;background:linear-gradient(#2a3749,#1a2330);border:1px solid #33435a}
+.caddy.empty{background:repeating-linear-gradient(135deg,#0d131b 0 8px,#0b1017 8px 16px);border-style:dashed;border-color:#243142}
+.empty-in{margin:auto;text-align:center;color:var(--dim)}
+.empty-in .big{font-size:30px;opacity:.5}
+.empty-in b{display:block;color:var(--mut);margin-top:6px;font-size:12px}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 4px 0;color:var(--mut);font-size:11.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- tables ---------- */
+.sec{margin-top:18px}
+.sec h3{margin:0 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+table.t{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.t th,.t td{padding:7px 10px;text-align:left;border-bottom:1px solid #18222f;white-space:nowrap}
+.t th{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;background:#0d141d;font-weight:600}
+.t tr:last-child td{border-bottom:0}
+.t tbody tr:hover td{background:#111b28}
+.t td.m{font-family:var(--mono);font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+.kvt{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kvt h4{margin:0;padding:8px 12px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#a9bad0;background:#0d141d;border-bottom:1px solid var(--line)}
+.kvt .row{display:flex;gap:12px;padding:5px 12px;border-bottom:1px solid #141d29;font-size:12px}
+.kvt .row:last-child{border-bottom:0}
+.kvt .row .a{color:var(--mut);flex:0 0 46%;overflow:hidden;text-overflow:ellipsis}
+.kvt .row .b{font-family:var(--mono);font-size:11.5px;word-break:break-word}
+.kvt.scroll{max-height:420px;overflow:auto}
+
+/* ---------- events ---------- */
+.evbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--panel2);padding:7px 12px;cursor:pointer;color:var(--mut);border-right:1px solid var(--line2)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:#14304f;color:#fff}
+.seg button .n{font:600 10px var(--mono);margin-left:5px;opacity:.8}
+.inp{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;color:var(--txt);outline:none}
+.inp:focus{border-color:var(--blue)}
+.evlist{display:flex;flex-direction:column;gap:6px}
+.ev{display:grid;grid-template-columns:28px 150px 1fr auto;gap:12px;align-items:start;padding:9px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--dim);cursor:pointer}
+.ev:hover{background:#111b28}
+.ev.info,.ev.warn,.ev.crit{color:var(--txt)}.ev.warn .tl{color:#fde68a}.ev.crit .tl{color:#fecdd3}
+.ev.info{border-left-color:#2b6a94}.ev.warn{border-left-color:var(--amber)}.ev.crit{border-left-color:var(--red);background:#140b10}
+.ev .ic{font-size:16px;line-height:1}
+.ev .tm{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.ev .tl{font-weight:600}
+.ev .ds{color:var(--mut);font-size:12px;margin-top:2px}
+.ev .sq{font:10.5px var(--mono);color:var(--dim)}
+.ev .more{grid-column:2/-1;display:none;margin-top:6px;background:#0a1018;border:1px solid #1b2634;border-radius:7px;padding:8px 10px;font:11.5px var(--mono);color:#9fb0c4;white-space:pre-wrap}
+.ev.open .more{display:block}
+.empty-msg{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:12px}
+
+/* ---------- modal ---------- */
+.ov{position:fixed;inset:0;background:#02050acc;backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50}
+.ov.on{display:flex}
+.modal{width:min(980px,94vw);max-height:90vh;display:flex;flex-direction:column;background:linear-gradient(#111a26,#0c131c);border:1px solid #2a3a50;border-radius:14px;box-shadow:0 30px 80px #000c}
+.modal.sm{width:min(560px,94vw)}
+.mh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mh h2{margin:0;font-size:16px}
+.mh .x{margin-left:auto;border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer}
+.mb{padding:16px 18px;overflow:auto}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.warnbox{border:1px solid #6b5520;background:#1d170a;color:#fde68a;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:12.5px}
+.warnbox.crit{border-color:#7a2133;background:#1f0a10;color:#fecdd3}
+.warnbox.info{border-color:#1b4b6b;background:#0a1824;color:#bae6fd}
+.mono{font-family:var(--mono)}
+.inq{font:11px var(--mono);color:#8ea3bb;background:#0a1018;border:1px solid #1b2634;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all}
+
+/* ---------- toast & login ---------- */
+.toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.toast{min-width:280px;max-width:440px;padding:10px 14px;border-radius:10px;background:#122033;border:1px solid #2a4566;box-shadow:0 10px 30px #0009;animation:tin .25s ease-out}
+.toast.ok{border-color:#1f6b52;background:#0c241c}.toast.err{border-color:#7a2133;background:#240c13}
+.toast b{display:block;margin-bottom:2px}
+@keyframes tin{from{transform:translateY(10px);opacity:0}}
+.splash{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;height:100%;color:var(--mut)}
+.login-ov{position:fixed;inset:0;background:radial-gradient(900px 500px at 50% 0%,#0f2744 0%,transparent 65%),#05090fee;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:90}
+.login-ov.on{display:flex}
+.login-card{width:min(420px,92vw);background:linear-gradient(180deg,#121c29,#0c131c);border:1px solid #293b52;border-radius:16px;padding:26px 26px 22px;box-shadow:0 30px 80px #000d}
+.login-card h2{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:10px}
+.login-card .sub{color:var(--mut);font-size:12px;margin-bottom:18px}
+.login-card label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#9fb0c4;margin:12px 0 5px;font-weight:600}
+.login-card .inp{width:100%;padding:10px 12px;font-size:13.5px}
+.login-err{display:none;margin-top:12px;padding:9px 11px;border-radius:8px;background:#240b12;border:1px solid #7a2133;color:#fecdd3;font-size:12px}
+.login-err.on{display:block}
+.user-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:20px;border:1px solid var(--line2);background:#0f1824;font-size:12px;font-weight:600}
+.user-pill .rl{font:700 9.5px var(--mono);padding:2px 6px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px}
+.user-pill .rl.admin{background:#0b2a1f;border:1px solid #1f6b52;color:#6ee7b7}
+.user-pill .rl.operator{background:#0d2336;border:1px solid #1f5378;color:#7dd3fc}
+.role-seg{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
+.role-seg button{border:0;background:#111a26;color:var(--mut);padding:5px 10px;font-size:11.5px;cursor:pointer;border-right:1px solid var(--line2);transition:.15s}
+.role-seg button:last-child{border-right:0}
+.role-seg button:hover:not(:disabled){color:var(--txt);background:#172436}
+.role-seg button.on-op{background:#0e2940;color:#7dd3fc;font-weight:600}
+.role-seg button.on-adm{background:#0b2a1f;color:#6ee7b7;font-weight:600}
+.role-seg button.on-blk{background:#2a0b12;color:#fecdd3;font-weight:600}
+.role-seg button:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- metrics & charts ---------- */
+.m-sub{font:500 10px var(--mono);color:var(--mut);margin-left:4px}
+.d-badge{display:inline-block;font:700 9px var(--mono);padding:1px 4px;border-radius:4px;margin-top:2px}
+.d-badge.warn{background:#3d2f0a;color:#fde68a;border:1px solid #785c16}
+.d-badge.crit{background:#45101e;color:#fecdd3;border:1px solid #881d37}
+.mchart-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.mchart-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mchart-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mleg{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:16px;border:1px solid var(--line2);background:#0d1520;font-size:11.5px;cursor:pointer;user-select:none;transition:.15s}
+.mleg:hover{border-color:#3a5576;background:#142030}
+.mleg.off{opacity:.35;background:#090e15}
+.mleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mchart-wrap{position:relative;width:100%;height:310px;background:#090f17;border:1px solid #182332;border-radius:9px;overflow:hidden}
+.mchart-wrap svg{width:100%;height:100%;display:block}
+.mchart-tip{position:absolute;top:10px;left:14px;pointer-events:none;background:#0b131eee;border:1px solid #2e4562;border-radius:9px;padding:8px 11px;font-size:11.5px;box-shadow:0 10px 28px #000b;display:none;z-index:10;min-width:195px}
+.mchart-tip.on{display:block}
+.mchart-tip .tt-h{font:700 11px var(--mono);color:#bae6fd;border-bottom:1px solid #1e2d40;padding-bottom:4px;margin-bottom:5px}
+.mchart-tip .tt-r{display:flex;justify-content:space-between;gap:12px;line-height:1.45;font-family:var(--mono);font-size:11px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2.5" stroke="#fff" stroke-width="1.8"/><circle cx="7" cy="12" r="1.8" fill="#34d399"/><path d="M11 12h8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <div>PERC Manager<small id="hostLbl">Dell PERC H730P · gerenciador local</small></div>
+    </div>
+    <span class="src off" id="srcBadge">CONECTANDO</span>
+    <div class="spacer"></div>
+    <span class="upd" id="updLbl">—</span>
+    <label class="switch" title="Atualizar automaticamente a cada 10 s"><input type="checkbox" id="autoChk" checked><span class="tg"></span>Auto <span class="cd" id="cdLbl">10s</span></label>
+    <button class="btn primary" id="refreshBtn"><span class="spin">⟳</span> Atualizar</button>
+    <span class="user-pill" id="userPill" style="display:none"><span id="userNameLbl">—</span><span class="rl operator" id="userRoleLbl">OPERADOR</span></span>
+    <button class="btn ghost" id="logoutBtn" style="display:none;padding:6px 10px" title="Encerrar sessão">Sair</button>
+  </header>
+
+  <section class="ctrl" id="ctrlTiles"></section>
+
+  <nav class="subbar">
+    <div class="tabs">
+      <button class="tab on" data-view="bays">Baias SAS<span class="cnt" id="cntBays">0/8</span></button>
+      <button class="tab" data-view="metrics">📈 Histórico &amp; Temperaturas<span class="cnt" id="cntMetrics">–</span></button>
+      <button class="tab" data-view="events">Eventos<span class="cnt" id="cntEv">–</span></button>
+      <button class="tab" data-view="ctrl">Controladora &amp; Bateria</button>
+      <button class="tab" data-view="users">Usuários &amp; Permissões<span class="cnt" id="cntUsers">–</span></button>
+    </div>
+    <div class="banner" id="banner"></div>
+  </nav>
+
+  <main class="content">
+    <div class="view on" id="v-bays"><div class="splash" id="splash"><div style="font-size:34px" class="spinning"><span class="spin">⟳</span></div>Lendo a controladora…</div></div>
+    <div class="view" id="v-metrics"></div>
+    <div class="view" id="v-events"></div>
+    <div class="view" id="v-ctrl"></div>
+    <div class="view" id="v-users"></div>
+  </main>
+</div>
+
+<div class="login-ov" id="loginOv">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <h2>
+      <span style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--dell),#00468a);display:inline-grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="10" rx="2" stroke="#fff" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#34d399" stroke-width="2"/></svg></span>
+      PERC Manager · Login
+    </h2>
+    <div class="sub" id="loginSub">Autenticação nativa do Sistema Operacional / Proxmox VE</div>
+    <label for="loginUser">Usuário (SO / Proxmox VE)</label>
+    <input class="inp mono" id="loginUser" name="username" autocomplete="username" placeholder="ex.: pc ou root@pam" required>
+    <label for="loginPass">Senha</label>
+    <input class="inp" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+    <div class="login-err" id="loginErr"></div>
+    <button type="submit" class="btn primary" id="loginBtn" style="width:100%;justify-content:center;margin-top:16px;padding:10px">Entrar no Painel</button>
+    <div style="margin-top:14px;font-size:11px;color:var(--dim);line-height:1.45">
+      🔒 <b>Controle de acesso corporativo:</b> apenas <span class="mono">root@pam</span> / Administrador principal nasce como <b>Admin</b>. Demais usuários do SO/PVE entram como <b>Operador</b> (leitura + piscar LED) até serem promovidos por um Admin.
+    </div>
+  </form>
+</div>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   PERC Manager — interface (single-file). Fala com server.ps1 em /api/*.
+   Se a API não responder, usa ./sample_h730p.json (modo demonstração).
+   ===================================================================== */
+const ICON = {
+  locate: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>`,
+  mode: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>`,
+  details: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>`
+};
+const SLOTS = 8, REFRESH_S = 10, EVENTS_REFRESH_S = 60;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const trim = v => (v == null ? "" : String(v).trim());
+
+const S = {
+  mode: null,          // live | demo | demo-fallback | static-demo
+  raw: null, model: null, located: new Set(), overrides: {}, serverErrors: [],
+  events: [], evRaw: "", evLoadedAt: 0, evSource: "",
+  evFilter: "all", evSearch: "", evSlot: "", evShowRaw: false,
+  metrics: {range: "24h", points: [], points24h: [], totalSamples: 0, rangeSamples: 0, intervalSec: 300, retentionDays: 30, loadedAt: 0, filter: "all", hiddenSeries: new Set()},
+  mSum: null,
+  auth: {authenticated: false, username: "", role: "operator", superAdmin: false, backend: "windows", host: ""},
+  users: [], usersCanEdit: false,
+  view: "bays", auto: true, countdown: REFRESH_S, loading: false, busy: new Set(), lastOk: null
+};
+
+/* ---------------------------------------------------------- API & AUTH */
+async function api(path, opts = {}) {
+  const hdrs = {"Content-Type": "application/json", "X-PERC-Client": "1", ...(opts.headers || {})};
+  const tok = sessionStorage.getItem("perc_token");
+  if (tok) hdrs["X-PERC-Session"] = tok;
+  const r = await fetch(path, {cache: "no-store", credentials: "same-origin", ...opts, headers: hdrs});
+  let j = null; try { j = await r.json(); } catch {}
+  if (r.status === 401 && path !== "/api/auth/login" && path !== "/api/auth/me") {
+    S.auth.authenticated = false;
+    showLoginModal((j && j.message) || "Sessão expirada. Faça login novamente.");
+    throw new Error((j && j.message) || "Autenticação necessária");
+  }
+  if (!r.ok) throw new Error((j && j.message) || ("HTTP " + r.status));
+  return j;
+}
+const post = (path, body) => api(path, {method: "POST", body: JSON.stringify(body)});
+const parseMaybe = v => { if (v == null) return null; if (typeof v === "object") return v; try { return JSON.parse(v); } catch { return null; } };
+
+function updateAuthUI() {
+  const pill = $("#userPill"), outBtn = $("#logoutBtn");
+  if (S.auth.authenticated) {
+    pill.style.display = "inline-flex";
+    outBtn.style.display = "inline-flex";
+    $("#userNameLbl").textContent = S.auth.username;
+    const rl = $("#userRoleLbl");
+    const isAdm = S.auth.role === "admin";
+    rl.className = "rl " + (isAdm ? "admin" : "operator");
+    rl.textContent = isAdm ? (S.auth.superAdmin ? "SUPER ADMIN" : "ADMIN") : "OPERADOR";
+  } else {
+    pill.style.display = "none";
+    outBtn.style.display = "none";
+  }
+}
+
+function showLoginModal(errMsg = "") {
+  const ov = $("#loginOv"), err = $("#loginErr");
+  const hostInfo = S.auth.host ? ` (${S.auth.host} · ${S.auth.backend === "pve" ? "Proxmox VE PAM/PVE" : "Windows Local/AD"})` : "";
+  $("#loginSub").textContent = "Autenticação nativa do Sistema Operacional / Proxmox VE" + hostInfo;
+  if (errMsg) { err.textContent = errMsg; err.classList.add("on"); } else { err.textContent = ""; err.classList.remove("on"); }
+  ov.classList.add("on");
+  setTimeout(() => ($("#loginUser").value ? $("#loginPass") : $("#loginUser")).focus(), 60);
+}
+
+function hideLoginModal() {
+  $("#loginOv").classList.remove("on");
+  $("#loginPass").value = "";
+  $("#loginErr").classList.remove("on");
+}
+
+async function checkAuthAndStart() {
+  if (location.protocol === "file:") {
+    S.auth = {authenticated: true, username: "demo@local", role: "admin", superAdmin: true, backend: "demo", host: "DEMO"};
+    updateAuthUI();
+    return loadStatus(false);
+  }
+  try {
+    const me = await api("/api/auth/me");
+    S.auth.backend = me.backend || "windows";
+    S.auth.host = me.host || "";
+    if (me.authenticated) {
+      S.auth.authenticated = true;
+      S.auth.username = me.username;
+      S.auth.role = me.role || "operator";
+      S.auth.superAdmin = !!me.superAdmin;
+      hideLoginModal();
+      updateAuthUI();
+      await loadStatus(false);
+      loadUsers(false);
+    } else {
+      S.auth.authenticated = false;
+      updateAuthUI();
+      showLoginModal();
+    }
+  } catch (e) {
+    // Fallback static demo se não houver backend rodando
+    S.auth = {authenticated: true, username: "demo@local", role: "admin", superAdmin: true, backend: "demo", host: "DEMO"};
+    updateAuthUI();
+    await loadStatus(false);
+  }
+}
+
+async function loadUsers(force = false) {
+  if (S.mode === "static-demo" || !S.auth.authenticated) return;
+  try {
+    const r = await api("/api/users");
+    if (r.ok) {
+      S.users = r.users || [];
+      S.usersCanEdit = !!r.canEdit;
+      $("#cntUsers").textContent = S.users.length;
+      if (S.view === "users") renderUsers();
+    }
+  } catch (e) {
+    if (force) toast("Usuários", e.message, "err");
+  }
+}
+
+async function changeUserRole(username, role) {
+  try {
+    const r = await post("/api/users/role", {username, role});
+    toast("Permissão atualizada", r.message || `${username} → ${role}`, "ok");
+    await loadUsers(true);
+  } catch (e) {
+    toast("Não foi possível alterar permissão", e.message, "err");
+  }
+}
+
+function renderUsers() {
+  const isPve = S.auth.backend === "pve";
+  const srcDesc = isPve
+    ? "lidos diretamente do Proxmox VE (<span class='mono'>/etc/pve/user.cfg</span> / PAM)"
+    : `lidos diretamente das contas do Windows (<span class='mono'>${esc(S.auth.host || "Local/AD")}</span>)`;
+  let h = `<div class="warnbox info" style="margin-top:0">
+    <b>🔐 Controle de Acesso Baseado em Função (RBAC) — Opção A (Credenciais Nativas):</b><br>
+    Os usuários abaixo são ${srcDesc}. Por segurança corporativa, apenas a conta raiz (<span class="mono">root@pam</span> / Administrador principal) nasce como <b>Administrador</b>. Qualquer outro usuário inicia automaticamente como <b>Operador</b> (pode visualizar saúde/SMART/eventos e piscar o LED <span class="mono">Locate</span>, mas <b>não pode</b> converter discos entre <span class="mono">JBOD ↔ UGood</span>) até que um Administrador altere a permissão abaixo.
+  </div>
+  <div class="sec">
+    <h3>👥 Usuários do Sistema &amp; Níveis de Permissão (${S.users.length})
+      <span class="spacer"></span>
+      <button class="btn" data-act="usersreload" style="padding:5px 10px;font-size:11.5px"><span class="spin">⟳</span> Recarregar lista</button>
+    </h3>
+    <table class="t">
+      <thead><tr><th>Usuário</th><th>Origem / Realm</th><th>Status no SO</th><th>Observação</th><th>Permissão Atual</th><th>Alterar Permissão (Admin)</th></tr></thead>
+      <tbody>`;
+  if (!S.users.length) {
+    h += `<tr><td colspan="6" style="color:var(--mut);text-align:center;padding:24px">Nenhum usuário listado.</td></tr>`;
+  } else {
+    for (const u of S.users) {
+      const rl = u.role || "operator";
+      const badge = rl === "admin"
+        ? `<span class="tag state-ok">🛡️ Administrador${u.superAdmin ? " (Raiz)" : ""}</span>`
+        : rl === "blocked"
+        ? `<span class="tag state-crit">🚫 Bloqueado</span>`
+        : `<span class="tag state-idle">👁️ Operador (Leitura + LED)</span>`;
+      const dis = (!S.usersCanEdit || u.superAdmin) ? "disabled" : "";
+      const tip = u.superAdmin
+        ? "Conta raiz (root@pam / Super Admin) possui permissão fixa de Administrador"
+        : (!S.usersCanEdit ? "Apenas Administradores podem alterar permissões de usuários" : "");
+      h += `<tr>
+        <td class="m"><b>${esc(u.username)}</b></td>
+        <td class="m">${esc(u.realm || "local")}</td>
+        <td>${u.enabled ? `<span class="ok">● Ativo</span>` : `<span class="warn">○ Desativado no SO</span>`}</td>
+        <td style="color:var(--mut);font-size:12px">${esc(u.comment || (u.superAdmin ? "Superusuário nativo do sistema" : "Padrão: Operador"))}</td>
+        <td>${badge}</td>
+        <td title="${esc(tip)}">
+          <div class="role-seg">
+            <button data-role-user="${esc(u.username)}" data-role-val="operator" class="${rl === "operator" ? "on-op" : ""}" ${dis}>👁️ Operador</button>
+            <button data-role-user="${esc(u.username)}" data-role-val="admin" class="${rl === "admin" ? "on-adm" : ""}" ${dis}>🛡️ Admin</button>
+            <button data-role-user="${esc(u.username)}" data-role-val="blocked" class="${rl === "blocked" ? "on-blk" : ""}" ${dis}>🚫 Bloquear</button>
+          </div>
+        </td>
+      </tr>`;
+    }
+  }
+  h += `</tbody></table></div>`;
+  $("#v-users").innerHTML = h;
+}
+
+async function loadStatus(force = false) {
+  if (S.loading) return; S.loading = true; $("#refreshBtn").classList.add("spinning");
+  try {
+    let d = null;
+    if (S.mode !== "static-demo") {
+      try { d = await api("/api/status" + (force ? "?force=1" : "")); }
+      catch (e) { if (S.mode === null || location.protocol === "file:") d = null; else throw e; }
+    }
+    if (!d) { // sem servidor -> arquivo de exemplo
+      const r = await fetch("sample_h730p.json", {cache: "no-store"});
+      if (!r.ok) throw new Error("API indisponível e sample_h730p.json não encontrado");
+      d = {ok: true, source: "static-demo", sample: await r.json(), located: [...S.located], overrides: S.overrides, errors: ["Servidor local (server.ps1) não respondeu — exibindo dados de exemplo."]};
+    }
+    if (!d.ok) throw new Error((d.errors || []).join(" · ") || "Falha ao ler a controladora");
+    S.mode = d.source; S.raw = d;
+    if (d.source !== "static-demo") { S.located = new Set(d.located || []); S.overrides = d.overrides || {}; }
+    S.serverErrors = d.errors || [];
+    const src = d.sample ? {controller: d.sample.controller, drives: d.sample.drives, bbu: d.sample.bbu} :
+      {controller: parseMaybe(d.controller), drives: parseMaybe(d.drives), bbu: parseMaybe(d.bbu)};
+    S.model = buildModel(src, d);
+    if (d.sample && d.sample.events && (S.mode === "static-demo") && !S.evRaw) setEvents(d.sample.events, "demo");
+    S.lastOk = new Date();
+    computeMetricsSummary();
+    renderAll();
+    if (!S.evLoadedAt || Date.now() - S.evLoadedAt > EVENTS_REFRESH_S * 1000) loadEvents(false);
+    if (!S.metrics.loadedAt || Date.now() - S.metrics.loadedAt > 60000) loadMetrics(false);
+  } catch (e) {
+    toast("Falha ao atualizar", e.message, "err");
+    $("#srcBadge").className = "src off"; $("#srcBadge").textContent = "OFFLINE";
+    if (!S.model) $("#v-bays").innerHTML = `<div class="empty-msg"><div style="font-size:34px">⚠️</div><b>Não foi possível ler a controladora.</b><br>${esc(e.message)}<br><br>Verifique se o serviço <span class="mono">PERCManager Server</span> está rodando (logs em <span class="mono">C:\\PERCManager\\logs\\server.log</span>).</div>`;
+  } finally { S.loading = false; $("#refreshBtn").classList.remove("spinning"); S.countdown = REFRESH_S; }
+}
+
+async function loadEvents(force) {
+  S.evLoadedAt = Date.now();
+  if (S.mode === "static-demo") { if (S.raw?.sample?.events) setEvents(S.raw.sample.events, "demo"); return; }
+  try {
+    const d = await api("/api/events?count=300" + (force ? "&force=1" : ""));
+    if (!d.ok) throw new Error(d.error || "falha");
+    setEvents(d.text || "", d.source);
+    if (d.error) toast("Eventos", d.error, "err");
+  } catch (e) { if (force) toast("Falha ao ler eventos", e.message, "err"); }
+}
+function setEvents(text, source) { S.evRaw = text; S.evSource = source; S.events = parseEvents(text); renderEventsCount(); if (S.view === "events") renderEvents(); }
+
+/* ---------------------------------------------------------- METRICAS & HISTORICO */
+const SLOT_COLORS = ["#38bdf8", "#34d399", "#a78bfa", "#fbbf24", "#f472b6", "#60a5fa", "#2dd4bf", "#c084fc"];
+
+async function loadMetrics(force = false, newRange = null) {
+  if (newRange) S.metrics.range = newRange;
+  S.metrics.loadedAt = Date.now();
+  if (S.mode === "static-demo" || !S.auth.authenticated) {
+    computeMetricsSummary();
+    if (S.view === "metrics") renderMetrics();
+    return;
+  }
+  try {
+    const r = await api(`/api/metrics?range=${encodeURIComponent(S.metrics.range)}`);
+    if (r.ok) {
+      S.metrics.points = Array.isArray(r.points) ? r.points : [];
+      S.metrics.points24h = Array.isArray(r.points24h) ? r.points24h : S.metrics.points;
+      S.metrics.totalSamples = r.totalSamples || S.metrics.points.length;
+      S.metrics.rangeSamples = r.rangeSamples || S.metrics.points.length;
+      S.metrics.intervalSec = r.intervalSec || 300;
+      S.metrics.retentionDays = r.retentionDays || 30;
+      computeMetricsSummary();
+      renderTiles();
+      renderBanner();
+      renderBays();
+      if (S.view === "metrics") renderMetrics();
+    }
+  } catch (e) {
+    if (force) toast("Falha ao ler histórico", e.message, "err");
+  }
+}
+
+async function collectMetricsSample() {
+  try {
+    const r = await post("/api/metrics/collect", {});
+    toast("📈 Amostra registrada", r.message || "Nova leitura gravada em metrics.jsonl", "ok");
+    await loadMetrics(true);
+  } catch (e) {
+    toast("Erro ao coletar amostra", e.message, "err");
+  }
+}
+
+function computeMetricsSummary() {
+  const pts24 = S.metrics.points24h || [];
+  const ptsRng = S.metrics.points || [];
+  const calcMinMax = (arr, fn) => {
+    let min = null, max = null;
+    for (const p of arr) {
+      const v = fn(p);
+      if (v != null && !isNaN(v)) {
+        if (min === null || v < min) min = v;
+        if (max === null || v > max) max = v;
+      }
+    }
+    return {min, max};
+  };
+  const curRoc = S.model?.ctrl?.rocTemp ?? null;
+  const curBbu = S.model?.bbu?.temp ?? null;
+  const roc24 = calcMinMax(pts24, p => p.roc);
+  const rocRng = calcMinMax(ptsRng, p => p.roc);
+  const bbu24 = calcMinMax(pts24, p => p.bbu);
+  const bbuRng = calcMinMax(ptsRng, p => p.bbu);
+  if (curRoc != null) {
+    if (roc24.min === null || curRoc < roc24.min) roc24.min = curRoc;
+    if (roc24.max === null || curRoc > roc24.max) roc24.max = curRoc;
+    if (rocRng.min === null || curRoc < rocRng.min) rocRng.min = curRoc;
+    if (rocRng.max === null || curRoc > rocRng.max) rocRng.max = curRoc;
+  }
+  if (curBbu != null) {
+    if (bbu24.min === null || curBbu < bbu24.min) bbu24.min = curBbu;
+    if (bbu24.max === null || curBbu > bbu24.max) bbu24.max = curBbu;
+    if (bbuRng.min === null || curBbu < bbuRng.min) bbuRng.min = curBbu;
+    if (bbuRng.max === null || curBbu > bbuRng.max) bbuRng.max = curBbu;
+  }
+
+  const drvSum = {};
+  const drives = S.model?.drives || {};
+  for (let s = 0; s < SLOTS; s++) {
+    const key = String(s);
+    const d = drives[s];
+    const t24 = calcMinMax(pts24, p => p.drives?.[key]?.t);
+    const tRng = calcMinMax(ptsRng, p => p.drives?.[key]?.t);
+    if (d && d.temp != null) {
+      if (t24.min === null || d.temp < t24.min) t24.min = d.temp;
+      if (t24.max === null || d.temp > t24.max) t24.max = d.temp;
+      if (tRng.min === null || d.temp < tRng.min) tRng.min = d.temp;
+      if (tRng.max === null || d.temp > tRng.max) tRng.max = d.temp;
+    }
+    const calcDelta = (arr) => {
+      if (!d) return {m: 0, o: 0, p: 0};
+      for (const p of arr) {
+        const pd = p.drives?.[key];
+        if (pd && (!d.sn || !pd.sn || pd.sn === d.sn)) {
+          return {
+            m: Math.max(0, (d.media || 0) - (pd.m || 0)),
+            o: Math.max(0, (d.other || 0) - (pd.o || 0)),
+            p: Math.max(0, (d.pred || 0) - (pd.p || 0))
+          };
+        }
+      }
+      return {m: 0, o: 0, p: 0};
+    };
+    drvSum[s] = {
+      min24h: t24.min, max24h: t24.max,
+      minRange: tRng.min, maxRange: tRng.max,
+      delta24h: calcDelta(pts24),
+      deltaRange: calcDelta(ptsRng)
+    };
+  }
+  S.mSum = {roc: {min24h: roc24.min, max24h: roc24.max, minRange: rocRng.min, maxRange: rocRng.max}, bbu: {min24h: bbu24.min, max24h: bbu24.max, minRange: bbuRng.min, maxRange: bbuRng.max}, drives: drvSum};
+  const cntEl = $("#cntMetrics");
+  if (cntEl) {
+    const anyDelta = Object.values(drvSum).some(x => x.delta24h.m > 0 || x.delta24h.p > 0);
+    cntEl.textContent = S.metrics.totalSamples ? `${S.metrics.totalSamples} pts` : "–";
+    cntEl.className = "cnt" + (anyDelta ? " warn" : "");
+  }
+}
+
+/* ---------------------------------------------------------- MODELO (parse perccli) */
+const rd = j => j?.Controllers?.[0]?.["Response Data"] || {};
+const cmdStatus = j => j?.Controllers?.[0]?.["Command Status"] || {};
+function findKey(obj, re, depth = 0) {
+  if (!obj || typeof obj !== "object" || depth > 6) return undefined;
+  for (const [k, v] of Object.entries(obj)) if (re.test(k) && (typeof v !== "object" || v === null)) return v;
+  for (const v of Object.values(obj)) { const r = findKey(v, re, depth + 1); if (r !== undefined) return r; }
+  return undefined;
+}
+function pvFlatten(arr) { const o = {}; (arr || []).forEach(x => { if (x && "Property" in x) o[x.Property] = x.Value; else Object.assign(o, x); }); return o; }
+const num = v => { const m = String(v ?? "").match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+
+function parseSize(str) { // "838.362 GB [0x...]" -> bytes (base 1024, como o perccli)
+  const m = String(str || "").match(/([\d.]+)\s*(KB|MB|GB|TB|PB)/i); if (!m) return null;
+  return parseFloat(m[1]) * Math.pow(1024, {KB:1,MB:2,GB:3,TB:4,PB:5}[m[2].toUpperCase()]);
+}
+function fmtSize(bytes) {
+  if (!bytes) return {n: "—", u: ""};
+  const tb = bytes / 1024 ** 4;
+  if (tb >= 1) return {n: (Math.floor(tb * 100) / 100).toFixed(2), u: "TB"};
+  return {n: String(Math.floor(bytes / 1024 ** 3)), u: "GB"};
+}
+const fmtSpeed = s => { const m = String(s || "").match(/([\d.]+)\s*Gb\/s/i); return m ? `${parseFloat(m[1]).toFixed(1)} Gb/s` : (trim(s) || "—"); };
+
+function buildModel(src, meta) {
+  const c = rd(src.controller), dr = rd(src.drives), bb = rd(src.bbu);
+  const m = {};
+  const basics = c.Basics || {}, ver = c.Version || {}, st = c.Status || {}, hw = c.HwCfg || {};
+  m.ctrl = {
+    model: basics.Model || "PERC H730P Adapter", serial: basics["Serial Number"], pci: basics["PCI Address"], sas: basics["SAS Address"],
+    fw: ver["Firmware Version"], pkg: ver["Firmware Package Build"], bios: ver["Bios Version"],
+    driver: [ver["Driver Name"], ver["Driver Version"]].filter(Boolean).join(" "),
+    status: st["Controller Status"] || "—", personality: trim(st["Current Personality"]),
+    rocTemp: num(hw["ROC temperature(Degree Celsius)"] ?? findKey(c, /ROC temp/i)),
+    ctrlTemp: num(hw["Ctrl temperature(Degree Celsius)"]),
+    mem: hw["On Board Memory Size"], cvFlash: hw["CacheVault Flash Size"], bbuPresent: hw.BBU,
+    memCorr: st["Memory Correctable Errors"], memUnc: st["Memory Uncorrectable Errors"],
+    hostIf: c.Bus?.["Host Interface"], devIf: c.Bus?.["Device Interface"],
+    vds: c["Virtual Drives"] ?? (c["VD LIST"] || []).length, jbodCount: c["JBOD Drives"],
+    enableJbod: findKey(c, /^(Enable JBOD|Enable SystemPD)$/i),
+    writePolicy: c.Defaults?.["Write Policy"], readPolicy: c.Defaults?.["Read Policy"],
+    cliVersion: cmdStatus(src.controller)["CLI Version"], ctrlTime: basics["Current Controller Date/Time"],
+    sections: c
+  };
+  // PCIe: Windows PnP (server) ou spec
+  const p = meta.pcie || {};
+  const gen = {1: "1.0 (2.5 GT/s)", 2: "2.0 (5 GT/s)", 3: "3.0 (8 GT/s)", 4: "4.0 (16 GT/s)", 5: "5.0 (32 GT/s)"};
+  if (p.CurrentLinkSpeed) {
+    m.ctrl.pcie = `PCIe ${String(gen[p.CurrentLinkSpeed] || p.CurrentLinkSpeed).split(" ")[0]} x${p.CurrentLinkWidth ?? "?"}`;
+    m.ctrl.pcieSub = `${gen[p.CurrentLinkSpeed] || ""} · máx. x${p.MaxLinkWidth ?? "?"} Gen${p.MaxLinkSpeed ?? "?"}`;
+    m.ctrl.pcieWarn = p.MaxLinkWidth && p.CurrentLinkWidth < p.MaxLinkWidth;
+  } else { m.ctrl.pcie = "PCIe 3.0 x8"; m.ctrl.pcieSub = `${m.ctrl.hostIf || "PCI-E"} · ${m.ctrl.devIf || "SAS-12G"} · (especificação)`; }
+
+  // BBU
+  const bi = Array.isArray(bb.BBU_Info) ? pvFlatten(bb.BBU_Info) : {};
+  const cvi = Array.isArray(bb.Cachevault_Info) ? pvFlatten(bb.Cachevault_Info) : {};
+  const fwst = pvFlatten(bb.BBU_Firmware_Status), gas = pvFlatten(bb.GasGaugeStatus), cap = pvFlatten(bb.BBU_Capacity_Info);
+  const ctrlBbu = (c.BBU_Info || [])[0] || (c.Cachevault_Info || [])[0] || {};
+  m.bbu = {
+    type: bi.Type || ctrlBbu.Model || (cvi.Model ? "CacheVault" : "BBU"),
+    state: bi["Battery State"] || cvi.State || ctrlBbu.State || "—",
+    temp: num(bi.Temperature || cvi.Temperature || ctrlBbu.Temp),
+    voltage: bi.Voltage, charge: cap["Relative State of Charge"] || gas["Relative State of Charge"],
+    capacity: cap["Remaining Capacity"] && cap["Full Charge Capacity"] ? `${cap["Remaining Capacity"]} / ${cap["Full Charge Capacity"]}` : "",
+    replace: fwst["Replacement required"], learn: fwst["Learn Cycle Active"], soh: gas["Is SOH Good"], cycles: cap["Cycle Count"],
+    sections: bb, ok: src.bbu ? /success/i.test(cmdStatus(src.bbu).Status || "") : false
+  };
+
+  // Discos
+  const drives = {};
+  const reTop = /^Drive \/c\d+(?:\/e(\d+))?\/s(\d+)$/;
+  for (const [k, v] of Object.entries(dr)) {
+    const mm = k.match(reTop); if (!mm || !Array.isArray(v)) continue;
+    const enc = mm[1] != null ? parseInt(mm[1]) : null, slot = parseInt(mm[2]);
+    const base = `Drive /c0${enc != null ? "/e" + enc : ""}/s${slot}`;
+    const det = dr[base + " - Detailed Information"] || {};
+    const pick = suf => det[base + " " + suf] || dr[base + " " + suf] || {};
+    drives[slot] = mkDrive(slot, enc, v[0] || {}, pick("State"), pick("Device attributes"), pick("Policies/Settings"), det["Inquiry Data"] || dr[base + " Inquiry Data"], det);
+  }
+  // complementa com PD LIST da controladora (caso o show all dos discos falhe)
+  for (const pd of (c["PD LIST"] || [])) {
+    const [e, s] = String(pd["EID:Slt"] || "").split(":"); const slot = parseInt(s);
+    if (!isNaN(slot) && !drives[slot]) drives[slot] = mkDrive(slot, trim(e) ? parseInt(e) : null, pd, {}, {}, {}, "", {});
+  }
+  // overrides do modo demo
+  for (const [k, stv] of Object.entries(meta.overrides || {})) {
+    const slot = parseInt(String(k).split(":")[1]); if (drives[slot]) { drives[slot].state = stv; drives[slot].simulated = true; }
+  }
+  Object.values(drives).forEach(d => d.health = driveHealth(d));
+  m.drives = drives;
+  m.enclosure = Object.values(drives).find(d => d.enc != null)?.enc ?? null;
+  return m;
+}
+
+function mkDrive(slot, enc, row, st, attr, pol, inq, det) {
+  const raw = attr["Raw size"] || row.Size;
+  const t = String(st["Drive Temperature"] || "").match(/(-?\d+)\s*C/);
+  return {
+    slot, enc, key: `${enc ?? ""}:${slot}`, row, st, attr, pol, inq, det,
+    state: trim(row.State), did: row.DID, dg: row.DG, intf: row.Intf, med: row.Med, spin: row.Sp, sed: row.SED, sesz: row.SeSz,
+    model: trim(attr["Model Number"] || row.Model), vendor: trim(attr["Manufacturer Id"]), sn: trim(attr.SN), fw: trim(attr["Firmware Revision"]),
+    wwn: trim(attr.WWN), sizeBytes: parseSize(raw), sizeRaw: raw,
+    devSpeed: attr["Device Speed"], linkSpeed: attr["Link Speed"] || (pol["Port Information"] || [])[0]?.Linkspeed,
+    temp: t ? parseInt(t[1]) : null,
+    media: num(st["Media Error Count"]) ?? 0, other: num(st["Other Error Count"]) ?? 0, pred: num(st["Predictive Failure Count"]) ?? 0,
+    smart: trim(st["S.M.A.R.T alert flagged by drive"]), shield: num(st["Shield Counter"]) ?? 0,
+    ports: pol["Port Information"] || [], certified: pol.Certified
+  };
+}
+
+const STATE_INFO = {
+  JBOD: ["JBOD", "ok", "Exposto ao Windows como disco físico"], Onln: ["Online", "ok", "Membro de um volume RAID"],
+  UGood: ["UGood", "idle", "Não configurado (bom) — invisível ao Windows"], GHS: ["Hot Spare", "idle", "Hot spare global"], DHS: ["Hot Spare", "idle", "Hot spare dedicado"],
+  UBad: ["UBad", "crit", "Não configurado (RUIM)"], Offln: ["Offline", "crit", "Offline"], Failed: ["Falhou", "crit", "Disco com falha"],
+  Rbld: ["Rebuild", "warn", "Reconstruindo"], Cpybck: ["Copyback", "warn", "Copyback em andamento"], Msng: ["Ausente", "crit", "Disco ausente"], Sntze: ["Sanitize", "warn", "Sanitizando"]
+};
+function driveHealth(d) {
+  const r = []; let lvl = "ok";
+  const up = l => { const o = {ok: 0, idle: 0, warn: 1, crit: 2}; if (o[l] > o[lvl]) lvl = l; };
+  const si = STATE_INFO[d.state] || [d.state || "?", "warn", "Estado desconhecido"];
+  if (si[1] === "crit") { up("crit"); r.push(`Estado ${si[0]}`); } else if (si[1] === "warn") { up("warn"); r.push(si[2]); }
+  if (d.pred > 0) { up("crit"); r.push(`Falha preditiva (${d.pred}) — substituir`); }
+  if (/yes/i.test(d.smart)) { up("crit"); r.push("Alerta S.M.A.R.T. sinalizado pelo disco"); }
+  if (d.media > 0) { up(d.media >= 50 ? "crit" : "warn"); r.push(`${d.media} erro(s) de mídia`); }
+  if (d.other >= 100) { up("warn"); r.push(`${d.other} outros erros (link/reset)`); }
+  if (d.temp != null) { if (d.temp >= 55) { up("crit"); r.push(`Temperatura alta ${d.temp} °C`); } else if (d.temp >= 48) { up("warn"); r.push(`Temperatura elevada ${d.temp} °C`); } }
+  if (d.spin === "D") r.push("Disco em spin-down (economia de energia)");
+  return {level: lvl, idle: si[1] === "idle" && lvl === "ok", reasons: r, label: si[0], desc: si[2]};
+}
+function tempColor(t, warn = 48, crit = 55) { if (t == null) return "#56677c"; if (t >= crit) return "var(--red)"; if (t >= warn) return "var(--amber)"; if (t >= warn - 5) return "#a3e635"; return "var(--green)"; }
+
+/* ---------------------------------------------------------- RENDER */
+function renderAll() { renderTop(); renderTiles(); renderBanner(); renderBays(); if (S.view === "metrics") renderMetrics(); if (S.view === "ctrl") renderCtrl(); if (S.view === "events") renderEvents(); if (S.view === "users") renderUsers(); }
+
+function renderTop() {
+  const b = $("#srcBadge");
+  const map = {live: ["src live", "● AO VIVO"], demo: ["src demo", "DEMO"], "demo-fallback": ["src demo", "DEMO · FALLBACK"], "static-demo": ["src demo", "DEMO · OFFLINE"]};
+  [b.className, b.textContent] = map[S.mode] || ["src off", "?"];
+  b.title = S.mode === "live" ? "Dados reais lidos agora do perccli64.exe" : "Exibindo sample_h730p.json (dados de exemplo)";
+  const host = S.raw?.host || S.raw?.sample?._meta?.host || "";
+  $("#hostLbl").textContent = `${S.model.ctrl.model}${host ? " · " + host : ""}`;
+  $("#updLbl").textContent = S.lastOk ? `Atualizado ${S.lastOk.toLocaleTimeString("pt-BR")}${S.raw?.durationMs ? ` · ${(S.raw.durationMs / 1000).toFixed(1)} s` : ""}` : "—";
+}
+
+function tile(k, v, s, cls = "", extra = "") { return `<div class="tile ${cls}"><div class="k">${k}</div><div class="v">${v}</div><div class="s" title="${esc(String(s).replace(/<[^>]+>/g, ""))}">${s}</div>${extra}</div>`; }
+function renderTiles() {
+  const c = S.model.ctrl, b = S.model.bbu, ds = Object.values(S.model.drives);
+  const stCls = /optimal/i.test(c.status) ? "ok" : "warn";
+  const roc = c.rocTemp, rocCls = roc == null ? "" : roc >= 95 ? "crit" : roc >= 85 ? "warn" : "ok";
+  const bOk = /optimal/i.test(b.state), bCls = bOk ? "ok" : /learn|charg/i.test(b.state) ? "warn" : "crit";
+  const memMB = num(c.mem), mem = memMB ? (memMB >= 1024 ? `${memMB / 1024} GB` : `${memMB} MB`) : "—";
+  const nv = /present/i.test(c.bbuPresent || "") || (c.cvFlash && !/na/i.test(c.cvFlash));
+  const jb = ds.filter(d => d.state === "JBOD").length;
+  const hba = /hba/i.test(c.personality);
+  const modeV = hba ? "HBA · JBOD" : (c.vds > 0 ? (jb ? "RAID + JBOD" : "RAID") : "JBOD");
+  const modeS = hba ? `Personalidade HBA-Mode · ${jb} JBOD · ${c.vds || 0} VD` : `Personalidade RAID · ${c.vds || 0} VD · ${jb} JBOD${c.enableJbod ? " · JBOD hab.: " + esc(c.enableJbod) : ""}`;
+  const alerts = ds.filter(d => d.health.level !== "ok").length;
+  const r24 = S.mSum?.roc, b24 = S.mSum?.bbu;
+  const rocSub = [
+    r24 && r24.min24h != null ? `24h: ${r24.min24h}°–${r24.max24h}°C` : "Chip RAID",
+    c.ctrlTemp != null ? `Placa ${c.ctrlTemp} °C` : ""
+  ].filter(Boolean).join(" · ");
+  const bbuSub = [
+    b.charge && `Carga ${esc(b.charge)}`,
+    b.temp != null && `${b.temp} °C${b24 && b24.min24h != null && b24.min24h !== b24.max24h ? ` (${b24.min24h}°–${b24.max24h}°)` : ""}`,
+    b.voltage && esc(b.voltage)
+  ].filter(Boolean).join(" · ") || "—";
+  $("#ctrlTiles").innerHTML =
+    tile("Controladora", esc(c.model), `SN ${esc(c.serial || "—")} · FW ${esc(c.fw || "—")} · Pkg ${esc(c.pkg || "—")}`, "main") +
+    tile(`<span class="dot ${stCls}"></span>Status`, `<span class="${stCls}">${esc(c.status)}</span>`, `Erros de memória: ${esc(c.memCorr ?? 0)} / ${esc(c.memUnc ?? 0)}`) +
+    tile("PCIe Link", esc(c.pcie), esc(c.pcieSub), c.pcieWarn ? "warn" : "") +
+    tile("Modo", esc(modeV), modeS) +
+    tile("Temp. ROC", roc == null ? "—" : `<span class="${rocCls}">${roc} °C</span>`, rocSub, "", roc == null ? "" : `<div class="mbar"><i style="width:${Math.min(100, roc / 110 * 100)}%;background:${tempColor(roc, 85, 95)}"></i></div>`) +
+    tile(`<span class="dot ${bCls}"></span>Bateria ${esc(b.type)}`, `<span class="${bCls}">${esc(b.state)}</span>`, bbuSub) +
+    tile("Cache", `${esc(mem)} ${nv ? "NV" : ""}`, `${nv ? "Protegida por bateria" : "Volátil"}${c.writePolicy ? ` · padrão ${esc(c.writePolicy)}/${esc(c.readPolicy || "")}` : ""}`);
+  $("#cntBays").textContent = `${ds.length}/${SLOTS}`;
+  $("#cntBays").className = "cnt" + (ds.some(d => d.health.level === "crit") ? " crit" : alerts ? " warn" : "");
+}
+
+function renderBanner() {
+  const ch = [], c = S.model.ctrl, ds = Object.values(S.model.drives);
+  if (S.mode !== "live") ch.push(["warn", S.mode === "static-demo" ? "Sem servidor — dados de exemplo" : "Modo demonstração (sample_h730p.json)"]);
+  S.serverErrors.filter(e => S.mode !== "static-demo" && (S.mode === "live" || !/sample|perccli64.exe nao encontrado/i.test(e))).slice(0, 2).forEach(e => ch.push(["crit", e]));
+  if (!/optimal/i.test(c.status)) ch.push(["crit", `Controladora: ${c.status}`]);
+  if (!/optimal/i.test(S.model.bbu.state)) ch.push(["warn", `Bateria: ${S.model.bbu.state}`]);
+  ds.filter(d => d.health.level !== "ok").forEach(d => ch.push([d.health.level, `Slot ${d.slot}: ${d.health.reasons[0] || d.health.label}`]));
+  if (S.mSum?.drives) {
+    for (const d of ds) {
+      const dm = S.mSum.drives[d.slot]?.delta24h;
+      if (dm) {
+        if (dm.p > 0) ch.push(["crit", `⚠️ Slot ${d.slot}: +${dm.p} falha(s) preditiva(s) nas últimas 24h`]);
+        if (dm.m > 0) ch.push(["warn", `⚠️ Slot ${d.slot}: +${dm.m} erro(s) de mídia nas últimas 24h`]);
+      }
+    }
+  }
+  if (S.located.size) ch.push(["info", `🔦 Localizando: ${[...S.located].map(k => "Slot " + k.split(":")[1]).join(", ")}`]);
+  if (!ch.length) ch.push(["", "✔ Tudo em ordem"]);
+  $("#banner").innerHTML = ch.map(([c, t]) => `<span class="chip ${c}" title="${esc(t)}">${esc(t.length > 90 ? t.slice(0, 88) + "…" : t)}</span>`).join("");
+}
+
+function renderBays() {
+  const ds = S.model.drives;
+  let html = `<div class="chassis"><div class="chassis-h"><span class="pl">PERC H730P</span> · BACKPLANE SAS · 8 BAIAS${S.model.enclosure != null ? ` · ENCLOSURE ${S.model.enclosure}` : " · DIRECT-ATTACHED"}<span class="sp"></span>
+    ${S.located.size ? `<button class="btn ghost" data-act="stopall" style="padding:3px 10px;font-size:11px">⏹ Parar todos os LEDs</button>` : ""}</div><div class="bays">`;
+  for (let s = 0; s < SLOTS; s++) html += ds[s] ? caddyHtml(ds[s]) : `<div class="caddy empty"><div class="c-top"><span class="slotno">SLOT ${s}</span><span class="leds"><i class="led"></i><i class="led"></i></span></div><div class="empty-in"><div class="big">▭</div><b>Baia vazia</b><span style="font-size:11px">sem disco detectado</span></div><div class="handle"></div></div>`;
+  html += `</div></div>
+  <div class="legend"><span><i class="led g"></i>JBOD / Online</span><span><i class="led w"></i>Não configurado (UGood)</span><span><i class="led b"></i>Localizando (LED piscando)</span><span><i class="led a"></i>Alerta</span><span><i class="led r"></i>Erro / falha</span><span style="margin-left:auto">LED esquerdo = link/rotação · LED direito = status</span></div>
+  <div class="sec"><h3>Resumo dos discos</h3><table class="t"><thead><tr><th>Slot</th><th>Estado</th><th>Capacidade</th><th>Fabricante / Modelo</th><th>Nº de série</th><th>FW</th><th>Link</th><th>Temp. Atual</th><th>Mín / Máx 24h</th><th>Media (Δ24h)</th><th>Other (Δ24h)</th><th>Pred. (Δ24h)</th><th>SMART</th><th>Saúde</th></tr></thead><tbody>`;
+  for (let s = 0; s < SLOTS; s++) {
+    const d = ds[s];
+    if (!d) { html += `<tr><td class="m">${s}</td><td colspan="13" style="color:var(--dim)">— vazia —</td></tr>`; continue; }
+    const sz = fmtSize(d.sizeBytes), h = d.health, ms = S.mSum?.drives?.[s];
+    const mm24 = (ms && ms.min24h != null) ? `${ms.min24h} °C / <b style="color:${tempColor(ms.max24h)}">${ms.max24h} °C</b>` : "—";
+    const dM = ms?.delta24h?.m ? ` <span class="d-badge warn">+${ms.delta24h.m}</span>` : "";
+    const dO = ms?.delta24h?.o ? ` <span class="d-badge warn">+${ms.delta24h.o}</span>` : "";
+    const dP = ms?.delta24h?.p ? ` <span class="d-badge crit">+${ms.delta24h.p}</span>` : "";
+    html += `<tr style="cursor:pointer" data-act="details" data-slot="${s}"><td class="m">${s}</td><td><span class="tag state-${h.idle ? "idle" : STATE_INFO[d.state]?.[1] || "warn"}">${esc(h.label)}</span></td><td class="m">${sz.n} ${sz.u}</td><td>${esc(d.vendor)} <span class="mono">${esc(d.model)}</span></td><td class="m">${esc(d.sn || "—")}</td><td class="m">${esc(d.fw || "—")}</td><td class="m">${esc(fmtSpeed(d.linkSpeed))}</td><td class="m" style="color:${tempColor(d.temp)}"><b>${d.temp ?? "—"} °C</b></td><td class="m">${mm24}</td><td class="m ${d.media ? "warn" : ""}">${d.media}${dM}</td><td class="m">${d.other}${dO}</td><td class="m ${d.pred ? "crit" : ""}">${d.pred}${dP}</td><td>${esc(d.smart || "—")}</td><td class="${h.level}">${h.level === "ok" ? "✔ OK" : esc(h.reasons.join("; "))}</td></tr>`;
+  }
+  html += `</tbody></table></div>`;
+  $("#v-bays").innerHTML = html;
+}
+
+function caddyHtml(d) {
+  const h = d.health, loc = S.located.has(d.key), sz = fmtSize(d.sizeBytes);
+  const stLed = loc ? "b" : h.level === "crit" ? "r" : h.level === "warn" ? "a" : h.idle ? "w" : "g";
+  const actLed = d.spin === "D" ? "" : (d.ports.some(p => /active/i.test(p.Status)) || d.spin === "U" ? "g act" : "");
+  const tCls = h.idle ? "idle" : (STATE_INFO[d.state]?.[1] || "warn");
+  const tPct = d.temp == null ? 0 : Math.max(4, Math.min(100, (d.temp - 15) / (65 - 15) * 100));
+  const ms = S.mSum?.drives?.[d.slot];
+  const mmStr = (ms && ms.min24h != null) ? `<span class="m-sub" title="Mínima e Máxima nas últimas 24h">(${ms.min24h}°–${ms.max24h}°)</span>` : "";
+  const cnt = (v, delta, lbl, short, sev) => `<div class="${(v > 0 || delta > 0) ? "nz-" + sev : ""}" title="${lbl}${delta > 0 ? ` (+${delta} nas últimas 24h)` : ""}"><b>${v}${delta > 0 ? `<small style="font-size:9.5px;color:var(--amber)"> +${delta}</small>` : ""}</b><span>${short}</span></div>`;
+  const isAdm = S.auth.role === "admin";
+  const canMode = (d.state === "JBOD" || d.state === "UGood") && isAdm;
+  const modeTitle = !isAdm
+    ? "Apenas Administradores podem converter entre JBOD e UGood (seu perfil: Operador)"
+    : (d.state === "JBOD" || d.state === "UGood")
+    ? (d.state === "JBOD" ? "Converter para UGood" : "Converter para JBOD")
+    : "Disponível apenas para discos JBOD/UGood";
+  const busy = S.busy.has(d.key);
+  return `<div class="caddy st-${h.level}${loc ? " locating" : ""}${busy ? " busy" : ""}" data-slot="${d.slot}">
+    <div class="c-top"><span class="slotno">SLOT ${d.slot}</span><span class="leds"><i class="led ${actLed}" title="Link / rotação"></i><i class="led ${stLed}" title="${esc(loc ? "Localizando" : h.reasons.join("; ") || h.desc)}"></i></span></div>
+    <div class="grille"></div>
+    <div class="cap">${sz.n}<small>${sz.u}</small></div>
+    <div class="model" title="${esc(d.model)}">${esc(d.model || "—")}</div>
+    <div class="vendor">${esc(d.vendor || "")} ${d.fw ? "· FW " + esc(d.fw) : ""}</div>
+    <div class="sn" title="Número de série">SN ${esc(d.sn || "—")}</div>
+    <div class="tags"><span class="tag state-${tCls}" title="${esc(h.desc)}">${esc(h.label)}${d.simulated ? "*" : ""}</span><span class="tag">${esc(d.intf || "")} ${esc(d.med || "")}</span>${d.spin === "D" ? `<span class="tag">SPIN↓</span>` : ""}</div>
+    <div class="kv"><span>Link</span><b>${esc(fmtSpeed(d.linkSpeed))}</b></div>
+    <div class="kv"><span>Temp.</span><b style="color:${tempColor(d.temp)}">${d.temp ?? "—"} °C${mmStr}</b></div>
+    <div class="tbar"><i style="width:${tPct}%;background:${tempColor(d.temp)}"></i></div>
+    <div class="cnts">${cnt(d.media, ms?.delta24h?.m || 0, "Media Error Count", "Media", "w")}${cnt(d.other, ms?.delta24h?.o || 0, "Other Error Count", "Other", "i")}${cnt(d.pred, ms?.delta24h?.p || 0, "Predictive Failure Count", "Pred.", "c")}</div>
+    <div class="c-act">
+      <button class="ib${loc ? " on" : ""}" data-act="locate" data-slot="${d.slot}" title="${loc ? "Parar de piscar o LED" : "Piscar LED (localizar gaveta)"}">${ICON.locate}</button>
+      <button class="ib" data-act="mode" data-slot="${d.slot}" ${canMode ? "" : "disabled"} title="${esc(modeTitle)}">${ICON.mode}</button>
+      <button class="ib" data-act="details" data-slot="${d.slot}" title="Detalhes SMART / SAS">${ICON.details}</button>
+    </div>
+    <div class="handle"></div></div>`;
+}
+
+/* ---------- aba Historico & Temperaturas ---------- */
+function renderMetrics() {
+  if (!S.model) return;
+  const pts = S.metrics.points || [];
+  const ds = S.model.drives || {};
+  const activeSlots = Object.keys(ds).map(Number).sort((a, b) => a - b);
+  const rng = S.metrics.range || "24h";
+  const rngLbl = { "24h": "Últimas 24h", "7d": "Últimos 7 dias", "30d": "Últimos 30 dias" }[rng] || "24h";
+
+  // Series disponiveis para o grafico
+  const series = [];
+  for (let i = 0; i < activeSlots.length; i++) {
+    const sl = activeSlots[i];
+    series.push({
+      id: `s${sl}`,
+      label: `Slot ${sl} (${ds[sl].model || "SAS"})`,
+      short: `Slot ${sl}`,
+      color: SLOT_COLORS[sl % SLOT_COLORS.length],
+      dashed: false,
+      kind: "drive",
+      get: p => p.drives?.[String(sl)]?.t ?? null
+    });
+  }
+  series.push({
+    id: "roc",
+    label: "Chip ROC (H730P)",
+    short: "ROC",
+    color: "#fb923c",
+    dashed: true,
+    kind: "ctrl",
+    get: p => p.roc ?? null
+  });
+  series.push({
+    id: "bbu",
+    label: "Bateria (BBU)",
+    short: "BBU",
+    color: "#22d3ee",
+    dashed: true,
+    kind: "ctrl",
+    get: p => p.bbu ?? null
+  });
+
+  const visibleSeries = series.filter(sr => {
+    if (S.metrics.hiddenSeries.has(sr.id)) return false;
+    if (S.metrics.filter === "drives" && sr.kind !== "drive") return false;
+    if (S.metrics.filter === "ctrl" && sr.kind !== "ctrl") return false;
+    return true;
+  });
+
+  // Calcula escala Y do grafico
+  let yMin = 20, yMax = 60;
+  const allVals = [];
+  for (const p of pts) {
+    for (const sr of visibleSeries) {
+      const v = sr.get(p);
+      if (v != null && !isNaN(v)) allVals.push(v);
+    }
+  }
+  if (allVals.length) {
+    yMin = Math.max(10, Math.floor((Math.min(...allVals) - 4) / 5) * 5);
+    yMax = Math.min(110, Math.ceil((Math.max(...allVals, 50) + 4) / 5) * 5);
+    if (yMax - yMin < 15) yMax = yMin + 15;
+  }
+
+  const W = 960, H = 290, padL = 46, padR = 20, padT = 18, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const tMin = pts.length ? pts[0].ts : (Date.now() / 1000 - 3600);
+  const tMax = pts.length > 1 ? pts[pts.length - 1].ts : (tMin + 60);
+  const xOf = (ts, idx) => pts.length <= 1 ? (padL + plotW / 2) : (padL + ((ts - tMin) / Math.max(1, tMax - tMin)) * plotW);
+  const yOf = v => padT + plotH - ((v - yMin) / Math.max(1, yMax - yMin)) * plotH;
+
+  // Linhas de grade horizontais
+  let gridSvg = "";
+  const ySteps = 5;
+  for (let i = 0; i <= ySteps; i++) {
+    const val = Math.round(yMin + (i / ySteps) * (yMax - yMin));
+    const y = yOf(val).toFixed(1);
+    gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#162231" stroke-width="1"/>`;
+    gridSvg += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" fill="#6e8299" font-size="10.5" font-family="var(--mono)">${val}°C</text>`;
+  }
+  // Linhas de referencia de alerta (48 C e 55 C)
+  for (const [lim, col, lbl] of [[48, "#fbbf24", "48°C Alerta Disco"], [55, "#f43f5e", "55°C Crítico Disco"]]) {
+    if (lim >= yMin && lim <= yMax) {
+      const y = yOf(lim).toFixed(1);
+      gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${col}" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>`;
+      gridSvg += `<text x="${W - padR - 4}" y="${(parseFloat(y) - 4).toFixed(1)}" text-anchor="end" fill="${col}" font-size="9.5" font-family="var(--mono)" opacity="0.8">${lbl}</text>`;
+    }
+  }
+
+  // Labels de tempo no eixo X
+  if (pts.length >= 1) {
+    const tickCount = Math.min(6, pts.length);
+    for (let i = 0; i < tickCount; i++) {
+      const idx = tickCount === 1 ? 0 : Math.round(i * (pts.length - 1) / (tickCount - 1));
+      const p = pts[idx];
+      const x = xOf(p.ts, idx).toFixed(1);
+      const dt = new Date(p.ts * 1000);
+      const lbl = rng === "24h"
+        ? dt.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})
+        : dt.toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+      gridSvg += `<text x="${x}" y="${H - 9}" text-anchor="middle" fill="#6e8299" font-size="10" font-family="var(--mono)">${esc(lbl)}</text>`;
+    }
+  }
+
+  // Curvas das series
+  let pathsSvg = "";
+  for (const sr of visibleSeries) {
+    const coords = [];
+    pts.forEach((p, idx) => {
+      const v = sr.get(p);
+      if (v != null && !isNaN(v)) coords.push([xOf(p.ts, idx), yOf(v), v]);
+    });
+    if (coords.length === 1) {
+      const [cx, cy] = coords[0];
+      pathsSvg += `<line x1="${padL}" y1="${cy.toFixed(1)}" x2="${W - padR}" y2="${cy.toFixed(1)}" stroke="${sr.color}" stroke-width="2" ${sr.dashed ? 'stroke-dasharray="5 4"' : ""} opacity="0.7"/>`;
+      pathsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${sr.color}" stroke="#090f17" stroke-width="1.5"/>`;
+    } else if (coords.length > 1) {
+      const dPath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+      pathsSvg += `<path d="${dPath}" fill="none" stroke="${sr.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${sr.dashed ? 'stroke-dasharray="5 4"' : ""}/>`;
+      const last = coords[coords.length - 1];
+      pathsSvg += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.5" fill="${sr.color}"/>`;
+    }
+  }
+
+  // Media termica das baias para destacar ponto quente no rack
+  const curTemps = activeSlots.map(s => ds[s]?.temp).filter(v => v != null);
+  const avgDriveTemp = curTemps.length ? (curTemps.reduce((a, b) => a + b, 0) / curTemps.length) : null;
+
+  let h = `<div class="mchart-card">
+    <div class="mchart-head">
+      <div class="seg">
+        ${[["24h", "Últimas 24h"], ["7d", "7 dias"], ["30d", "30 dias"]].map(([k, l]) => `<button data-mrng="${k}" class="${rng === k ? "on" : ""}">${l}</button>`).join("")}
+      </div>
+      <div class="seg">
+        ${[["all", "Todos"], ["drives", "Só Discos SAS"], ["ctrl", "ROC & BBU"]].map(([k, l]) => `<button data-mflt="${k}" class="${S.metrics.filter === k ? "on" : ""}">${l}</button>`).join("")}
+      </div>
+      <div class="spacer"></div>
+      <span class="upd">📦 <b>${S.metrics.totalSamples}</b> amostras em <span class="mono">logs/metrics.jsonl</span> · coleta a cada ${Math.round(S.metrics.intervalSec / 60)} min · retenção ${S.metrics.retentionDays}d</span>
+      <button class="btn" data-act="mcollect" title="Forçar uma leitura imediata do perccli64 e gravar no histórico">📸 Coletar amostra agora</button>
+      <button class="btn" data-act="mreload"><span class="spin">⟳</span> Atualizar</button>
+    </div>
+    <div class="mchart-legend">
+      ${series.map(sr => {
+        const off = S.metrics.hiddenSeries.has(sr.id) || (S.metrics.filter === "drives" && sr.kind !== "drive") || (S.metrics.filter === "ctrl" && sr.kind !== "ctrl");
+        return `<span class="mleg${off ? " off" : ""}" data-mser="${sr.id}" title="Clique para mostrar/ocultar no gráfico"><i style="background:${sr.color}"></i>${esc(sr.label)}</span>`;
+      }).join("")}
+    </div>
+    <div class="mchart-wrap" id="mChartWrap">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" id="mChartSvg">
+        ${gridSvg}
+        ${pathsSvg}
+        <line id="mHoverLine" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="#9fb0c4" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>
+      </svg>
+      <div class="mchart-tip" id="mChartTip"></div>
+    </div>
+    ${pts.length <= 2 ? `<div style="margin-top:8px;font-size:11.5px;color:var(--mut)">ℹ️ <b>Histórico recém-iniciado (${pts.length} amostra${pts.length === 1 ? "" : "s"}):</b> o servidor grava automaticamente uma nova leitura a cada 5 minutos em segundo plano. Você também pode clicar em <b>📸 Coletar amostra agora</b> para adicionar pontos imediatamente.</div>` : ""}
+  </div>
+
+  <div class="sec">
+    <h3>🌡️ Resumo Térmico (Mín / Máx) &amp; Delta de Erros (${esc(rngLbl)})</h3>
+    <table class="t">
+      <thead>
+        <tr>
+          <th>Componente / Baia</th>
+          <th>Série / Modelo</th>
+          <th>Temp. Atual</th>
+          <th>Mín / Máx (24h)</th>
+          <th>Mín / Máx (${esc(rng)})</th>
+          <th>Faixa Térmica (24h)</th>
+          <th>Media Error (Δ 24h)</th>
+          <th>Other Error (Δ 24h)</th>
+          <th>Pred. Fail (Δ 24h)</th>
+          <th>Diagnóstico Térmico &amp; Tendência</th>
+        </tr>
+      </thead>
+      <tbody>`;
+
+  // Linha Chip ROC
+  const rocCur = S.model.ctrl.rocTemp, rocS = S.mSum?.roc || {};
+  h += `<tr>
+    <td class="m"><b style="color:#fb923c">🔥 Chip ROC (H730P)</b></td>
+    <td class="m">${esc(S.model.ctrl.model)}</td>
+    <td class="m"><b style="color:${tempColor(rocCur, 85, 95)}">${rocCur != null ? rocCur + " °C" : "—"}</b></td>
+    <td class="m">${rocS.min24h != null ? `${rocS.min24h} °C / <b>${rocS.max24h} °C</b>` : "—"}</td>
+    <td class="m">${rocS.minRange != null ? `${rocS.minRange} °C / <b>${rocS.maxRange} °C</b>` : "—"}</td>
+    <td style="min-width:120px"><div class="tbar"><i style="width:${rocS.max24h ? Math.min(100, rocS.max24h / 105 * 100) : 0}%;background:${tempColor(rocS.max24h, 85, 95)}"></i></div></td>
+    <td class="m" colspan="3" style="color:var(--dim)">— processador RAID —</td>
+    <td>${rocCur >= 85 ? `<span class="warn">⚠ Aquecido — verificar fluxo de ar no dissipador</span>` : `<span class="ok">✔ Normal (limite de alerta: 85 °C)</span>`}</td>
+  </tr>`;
+
+  // Linha BBU
+  const bbuCur = S.model.bbu.temp, bbuS = S.mSum?.bbu || {};
+  h += `<tr>
+    <td class="m"><b style="color:#22d3ee">🔋 Bateria (${esc(S.model.bbu.type)})</b></td>
+    <td class="m">Carga ${esc(S.model.bbu.charge || "—")} · ${esc(S.model.bbu.state)}</td>
+    <td class="m"><b style="color:${tempColor(bbuCur, 48, 55)}">${bbuCur != null ? bbuCur + " °C" : "—"}</b></td>
+    <td class="m">${bbuS.min24h != null ? `${bbuS.min24h} °C / <b>${bbuS.max24h} °C</b>` : "—"}</td>
+    <td class="m">${bbuS.minRange != null ? `${bbuS.minRange} °C / <b>${bbuS.maxRange} °C</b>` : "—"}</td>
+    <td style="min-width:120px"><div class="tbar"><i style="width:${bbuS.max24h ? Math.min(100, bbuS.max24h / 65 * 100) : 0}%;background:${tempColor(bbuS.max24h, 48, 55)}"></i></div></td>
+    <td class="m" colspan="3" style="color:var(--dim)">— módulo de bateria —</td>
+    <td>${bbuCur >= 50 ? `<span class="warn">⚠ Acima de 50 °C acelera degradação da célula</span>` : `<span class="ok">✔ Ideal (< 50 °C)</span>`}</td>
+  </tr>`;
+
+  // Linhas por Slot
+  for (const s of activeSlots) {
+    const d = ds[s], ms = S.mSum?.drives?.[s] || {};
+    const col = SLOT_COLORS[s % SLOT_COLORS.length];
+    const d24 = ms.delta24h || {m: 0, o: 0, p: 0};
+    const dPct = ms.max24h == null ? 0 : Math.max(6, Math.min(100, (ms.max24h - 15) / (65 - 15) * 100));
+    const notes = [];
+    if (d24.p > 0) notes.push(`<span class="crit">⛔ +${d24.p} Pred. Fail (24h)</span>`);
+    if (d24.m > 0) notes.push(`<span class="warn">⚠ +${d24.m} Media Error (24h)</span>`);
+    if (d24.o > 0) notes.push(`<span class="warn">+${d24.o} Other Error (24h)</span>`);
+    if (avgDriveTemp != null && d.temp != null && d.temp - avgDriveTemp >= 2.5) {
+      notes.push(`<span class="warn">🌡️ Ponto mais quente (+${(d.temp - avgDriveTemp).toFixed(1)} °C acima da média)</span>`);
+    }
+    if (!notes.length) notes.push(`<span class="ok">✔ Estável (0 novos erros nas últimas 24h)</span>`);
+
+    h += `<tr style="cursor:pointer" data-act="details" data-slot="${s}">
+      <td class="m"><b style="color:${col}">● Slot ${s}</b> <span class="tag">${esc(d.state)}</span></td>
+      <td class="m">${esc(d.vendor)} ${esc(d.model)} · <span style="color:var(--mut)">SN ${esc(d.sn)}</span></td>
+      <td class="m"><b style="color:${tempColor(d.temp)}">${d.temp != null ? d.temp + " °C" : "—"}</b></td>
+      <td class="m">${ms.min24h != null ? `${ms.min24h} °C / <b style="color:${tempColor(ms.max24h)}">${ms.max24h} °C</b>` : "—"}</td>
+      <td class="m">${ms.minRange != null ? `${ms.minRange} °C / <b style="color:${tempColor(ms.maxRange)}">${ms.maxRange} °C</b>` : "—"}</td>
+      <td><div class="tbar"><i style="width:${dPct}%;background:${tempColor(ms.max24h)}"></i></div></td>
+      <td class="m">${d.media} ${d24.m > 0 ? `<span class="d-badge warn">+${d24.m} (24h)</span>` : `<span style="color:var(--dim);font-size:10.5px">(Δ 0)</span>`}</td>
+      <td class="m">${d.other} ${d24.o > 0 ? `<span class="d-badge warn">+${d24.o} (24h)</span>` : `<span style="color:var(--dim);font-size:10.5px">(Δ 0)</span>`}</td>
+      <td class="m">${d.pred} ${d24.p > 0 ? `<span class="d-badge crit">+${d24.p} (24h)</span>` : `<span style="color:var(--dim);font-size:10.5px">(Δ 0)</span>`}</td>
+      <td>${notes.join(" · ")}</td>
+    </tr>`;
+  }
+
+  h += `</tbody></table></div>`;
+  $("#v-metrics").innerHTML = h;
+
+  // Bind hover interativo no grafico
+  const wrap = $("#mChartWrap"), tip = $("#mChartTip"), hLine = $("#mHoverLine");
+  if (wrap && pts.length >= 1) {
+    wrap.onmousemove = ev => {
+      const rect = wrap.getBoundingClientRect();
+      const relX = ((ev.clientX - rect.left) / rect.width) * W;
+      let bestIdx = 0, bestDist = Infinity;
+      pts.forEach((p, idx) => {
+        const px = xOf(p.ts, idx);
+        const dist = Math.abs(px - relX);
+        if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+      });
+      const pt = pts[bestIdx];
+      const px = xOf(pt.ts, bestIdx);
+      hLine.setAttribute("x1", px.toFixed(1));
+      hLine.setAttribute("x2", px.toFixed(1));
+      hLine.style.display = "block";
+      const dtStr = new Date(pt.ts * 1000).toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"});
+      let th = `<div class="tt-h">🕒 ${esc(dtStr)}</div>`;
+      for (const sr of visibleSeries) {
+        const v = sr.get(pt);
+        if (v != null) {
+          th += `<div class="tt-r"><span style="color:${sr.color}">● ${esc(sr.short)}</span><b>${v} °C</b></div>`;
+        }
+      }
+      tip.innerHTML = th;
+      tip.classList.add("on");
+      const tipLeft = (px / W) > 0.65 ? Math.max(10, (ev.clientX - rect.left) - 210) : Math.min(rect.width - 210, (ev.clientX - rect.left) + 14);
+      tip.style.left = tipLeft + "px";
+    };
+    wrap.onmouseleave = () => {
+      hLine.style.display = "none";
+      tip.classList.remove("on");
+    };
+  }
+}
+
+/* ---------- aba Controladora ---------- */
+function kvTable(title, obj, scroll) {
+  if (!obj || typeof obj !== "object") return "";
+  const rows = Object.entries(obj).filter(([, v]) => v == null || typeof v !== "object").map(([k, v]) => `<div class="row"><span class="a" title="${esc(k)}">${esc(k)}</span><span class="b">${esc(v)}</span></div>`).join("");
+  return rows ? `<div class="kvt${scroll ? " scroll" : ""}"><h4>${esc(title)}</h4>${rows}</div>` : "";
+}
+function renderCtrl() {
+  const c = S.model.ctrl.sections, b = S.model.bbu.sections || {};
+  let h = `<div class="grid2">`;
+  for (const k of ["Basics", "Version", "Status", "HwCfg", "Bus", "Defaults", "Capabilities", "Boot"]) if (c[k]) h += kvTable(k, c[k], true);
+  if (c.Policies) h += kvTable("Policies", {...Object.fromEntries((c.Policies["Policies Table"] || []).map(p => [p.Policy, p.Current])), ...c.Policies}, true);
+  h += `</div><div class="sec"><h3>🔋 Bateria (${esc(S.model.bbu.type)}) — ${esc(S.model.bbu.state)}</h3><div class="grid2">`;
+  for (const [k, v] of Object.entries(b)) if (Array.isArray(v)) h += kvTable(k.replace(/_/g, " "), pvFlatten(v), true);
+  if (!Object.keys(b).length) h += `<div class="empty-msg">Sem dados detalhados da bateria.</div>`;
+  h += `</div></div><div class="sec"><h3>Operações suportadas</h3><div class="grid2">`;
+  for (const k of ["Supported Adapter Operations", "Supported PD Operations", "Supported VD Operations"]) if (c[k]) h += kvTable(k, c[k], true);
+  h += `</div></div><div class="sec" style="color:var(--dim);font-size:11.5px">perccli ${esc(S.model.ctrl.cliVersion || "")} · relógio da controladora ${esc(S.model.ctrl.ctrlTime || "")}${S.raw?.driveScope ? " · escopo de discos " + esc(S.raw.driveScope) : ""}${S.raw?.admin === false ? ` · <span class="crit">servidor sem privilégio de administrador</span>` : ""}</div>`;
+  $("#v-ctrl").innerHTML = h;
+}
+
+/* ---------------------------------------------------------- EVENTOS */
+function parseEvents(text) {
+  if (!text) return [];
+  const js = text.trim().startsWith("{") ? parseMaybe(text) : null;
+  if (js) text = JSON.stringify(rd(js), null, 1).replace(/\\n/g, "\n"); // fallback
+  const out = [];
+  for (const blk of text.split(/^\s*seqNum:/m).slice(1)) {
+    const g = re => (blk.match(re) || [])[1];
+    const ev = {seq: trim(g(/^\s*(0x[0-9a-f]+|\d+)/i)), timeS: trim(g(/Time:\s*(.+)/)), code: trim(g(/Code:\s*(\S+)/)), cls: parseInt(g(/Class:\s*(-?\d+)/) ?? "0"),
+      desc: trim(g(/Event Description:\s*(.+)/)), data: {}};
+    const dpart = blk.split(/Event Data:\s*\n=+\s*\n/)[1] || "";
+    let lastK = null;
+    dpart.split(/\r?\n/).forEach(l => { const m = l.match(/^\s*([^:]{2,40}):\s*(.*)$/); if (m) { lastK = m[1].trim(); ev.data[lastK] = m[2].trim(); } else if (lastK && l.trim()) ev.data[lastK] += (ev.data[lastK] ? " " : "") + l.trim(); });
+    const t = ev.timeS && !/boot/i.test(ev.timeS) ? new Date(ev.timeS.replace(/\s+/g, " ")) : null;
+    ev.time = t && !isNaN(t) ? t : null;
+    Object.assign(ev, translateEvent(ev));
+    out.push(ev);
+  }
+  return out.reverse(); // mais recentes primeiro
+}
+
+const SENSE_KEY = {"0": "Sem erro", "1": "Erro recuperado pelo disco", "2": "Disco não pronto", "3": "Erro de mídia", "4": "Erro de hardware do disco", "5": "Comando não suportado", "6": "Aviso de reset/atenção", "7": "Disco protegido", "b": "Comando abortado"};
+const SENSE_ASC = {"3/11": ["Setor ilegível (erro de leitura irrecuperável)", "warn"], "3/0c": ["Falha de gravação em setor", "warn"], "3/31": ["Formato da mídia corrompido", "crit"],
+  "1/18": ["Leitura corrigida por ECC/retentativa", "info"], "1/17": ["Leitura recuperada com retentativas", "info"], "1/5d": ["O disco prevê falha (S.M.A.R.T.)", "crit"], "1/0b": ["Aviso de temperatura do disco", "warn"],
+  "6/29": ["Reset de barramento / energização detectada", "info"], "6/2a": ["Parâmetros do disco alterados", "info"], "6/3f": ["Firmware ou configuração do disco alterados", "info"],
+  "4/44": ["Falha interna do disco", "crit"], "4/32": ["Sem setores de reserva para realocação", "crit"], "4/3e": ["Falha de unidade lógica", "crit"],
+  "b/47": ["Erro de paridade SCSI (cabo/backplane)", "warn"], "b/4b": ["Erro de fase/dados no link SAS", "warn"], "b/4e": ["Comandos sobrepostos", "info"],
+  "2/04": ["Disco ainda iniciando/rotacionando", "info"], "5/20": ["Comando não suportado pelo disco", "info"], "5/24": ["Campo inválido no comando (consulta não suportada — inofensivo)", "info"], "5/26": ["Parâmetro inválido", "info"]};
+const PD_STATE = {UNCONFIGURED_GOOD: "Não configurado (UGood)", UNCONFIGURED_BAD: "Não configurado RUIM (UBad)", JBOD: "JBOD", ONLINE: "Online", OFFLINE: "Offline", FAILED: "Falhou", REBUILD: "Reconstruindo", HOT_SPARE: "Hot spare", COPYBACK: "Copyback", SYSTEM: "JBOD (SystemPD)"};
+
+function translateEvent(ev) {
+  let d = ev.desc || "", slot = null;
+  const pd = d.match(/PD\s*[0-9a-f]*\s*\(e0x([0-9a-f]+)\/s(\d+)\)/i) || d.match(/\(e0x([0-9a-f]+)\/s(\d+)\)/i);
+  if (pd) slot = parseInt(pd[2]);
+  else if (ev.data["Slot Number"] != null && /\d/.test(ev.data["Slot Number"])) slot = parseInt(ev.data["Slot Number"]);
+  const drv = slot != null ? S.model?.drives?.[slot] : null;
+  const who = slot != null ? `disco do Slot ${slot}` : "disco";
+  const Who = slot != null ? `Disco do Slot ${slot}` : "Disco";
+  let sev = ev.cls >= 2 ? "crit" : ev.cls === 1 ? "warn" : "info", title = null, detail = "";
+  const max = s => { const o = {info: 0, warn: 1, crit: 2}; if (o[s] > o[sev]) sev = s; };
+  const R = (re, fn) => { if (title) return; const m = d.match(re); if (m) { const r = fn(m); title = r[0]; if (r[1]) max(r[1]); if (r[2]) detail = r[2]; } };
+
+  R(/Unexpected sense.*?Sense:\s*([0-9a-f]+)\/([0-9a-f]+)\/([0-9a-f]+)/i, m => {
+    const k = m[1].toLowerCase(), asc = (k + "/" + m[2].toLowerCase().padStart(2, "0"));
+    const a = SENSE_ASC[asc]; const kk = SENSE_KEY[k] || "Resposta inesperada";
+    const sv = a ? a[1] : (k === "3" || k === "4" ? "warn" : k === "b" ? "warn" : "info");
+    return [`${Who}: ${a ? a[0] : kk}`, sv, `${kk} (código SCSI ${m[1]}/${m[2]}/${m[3]})`];
+  });
+  R(/Command timeout on PD/i, () => [`${Who} demorou a responder (timeout de comando)`, "warn", "Pode indicar disco lento, cabo ou backplane com mau contato."]);
+  R(/Reset on PD/i, () => [`Controladora reiniciou a comunicação com o ${who}`, "warn"]);
+  R(/PD inserted/i, () => [`${Who} inserido / detectado`, "info"]);
+  R(/PD removed/i, () => [`${Who} removido ou deixou de responder`, "crit"]);
+  R(/State change on PD.*from\s+(\w+)\(\w+\)\s+to\s+(\w+)\(\w+\)/i, m => [`${Who} mudou de estado: ${PD_STATE[m[1]] || m[1]} → ${PD_STATE[m[2]] || m[2]}`, /FAILED|OFFLINE|BAD/.test(m[2]) ? "crit" : "info"]);
+  R(/Predictive failure/i, () => [`Falha PREDITIVA no ${who} — planeje a substituição`, "crit"]);
+  R(/Corrected medium error/i, () => [`Erro de mídia corrigido no ${who} (setor recuperado)`, "warn"]);
+  R(/Puncturing bad block|Uncorrectable medium error|Unrecoverable medium error/i, () => [`Erro de mídia IRRECUPERÁVEL no ${who}`, "crit"]);
+  R(/medium error/i, () => [`Erro de mídia no ${who}`, "warn"]);
+  R(/S\.?M\.?A\.?R\.?T/i, () => [`Alerta S.M.A.R.T. no ${who}`, "crit"]);
+  R(/Power state change/i, () => [`${Who}: mudança de estado de energia (spin-up/down)`, "info"]);
+  R(/not a certified drive/i, () => [`${Who} não é certificado pela Dell (funciona, mas sem suporte)`, "info"]);
+  R(/Patrol Read (started|complete|resumed|paused|stopped|aborted)/i, m => [`Verificação de superfície (Patrol Read) ${({started: "iniciada", complete: "concluída", resumed: "retomada", paused: "pausada", stopped: "interrompida", aborted: "abortada"})[m[1].toLowerCase()]}`, "info"]);
+  R(/Patrol Read progress/i, () => [`Patrol Read em andamento no ${who}`, "info"]);
+  R(/Consistency Check (\w+)/i, m => [`Verificação de consistência: ${m[1]}`, /fail|incons/i.test(d) ? "warn" : "info"]);
+  R(/Rebuild (started|complete|failed|resumed|automatically started)/i, m => [`Reconstrução (rebuild) ${({started: "iniciada", complete: "concluída", failed: "FALHOU", resumed: "retomada"})[m[1].toLowerCase()] || "iniciada automaticamente"} no ${who}`, /failed/i.test(m[1]) ? "crit" : "info"]);
+  R(/VD .* is now (\w+)/i, m => [`Volume virtual agora ${m[1]}`, /OPTIMAL/i.test(m[1]) ? "info" : "crit"]);
+  R(/Firmware initialization started/i, () => ["Controladora iniciada (firmware carregado)", "info"]);
+  R(/Package version\s*(\S+)/i, m => [`Pacote de firmware ${m[1]}`, "info"]);
+  R(/Time established as/i, () => ["Relógio da controladora sincronizado", "info"]);
+  R(/Host driver is loaded/i, () => ["Driver do Windows carregado e operacional", "info"]);
+  R(/Shutdown command received/i, () => ["Desligamento solicitado pelo Windows (cache gravado)", "info"]);
+  R(/Battery (Present|has been charged|charge complete|started charging|temperature is normal|relearn (started|completed|pending|will start)|is discharging)/i, m => [{present: "Bateria detectada", "has been charged": "Bateria carregada", "charge complete": "Carga da bateria concluída", "started charging": "Bateria iniciou carga", "temperature is normal": "Temperatura da bateria normal", "is discharging": "Bateria descarregando (ciclo de aprendizado)"}[m[1].toLowerCase()] || `Calibração da bateria (learn): ${m[2]}`, "info"]);
+  R(/Battery (not present|needs to be replaced|has failed|temperature is high|voltage low|is missing)/i, m => [`Bateria: ${({"not present": "não detectada", "needs to be replaced": "PRECISA SER SUBSTITUÍDA", "has failed": "FALHOU", "temperature is high": "temperatura alta", "voltage low": "tensão baixa", "is missing": "ausente"})[m[1].toLowerCase()]}`, /failed|replaced/i.test(m[1]) ? "crit" : "warn"]);
+  R(/Battery/i, () => [`Bateria: ${d.replace(/Battery/i, "").trim()}`, null]);
+  R(/(Controller|ROC).*temperature/i, () => ["Temperatura da controladora acima do limite", "warn"]);
+  R(/Enclosure.*communication lost/i, () => ["Perdeu comunicação com o backplane/enclosure", "crit"]);
+  R(/Enclosure.*communication restored/i, () => ["Comunicação com o backplane restabelecida", "info"]);
+  R(/Locate|Indicator/i, () => [`LED de localização ${/stop|off/i.test(d) ? "desligado" : "acionado"} no ${who}`, "info"]);
+  R(/Cache data recovered|cache discarded/i, () => [/discard/i.test(d) ? "Dados do cache DESCARTADOS" : "Dados do cache recuperados após falta de energia", /discard/i.test(d) ? "crit" : "info"]);
+  R(/Device reset|Bus reset|Controller reset/i, () => ["Reset de barramento/dispositivo", "warn"]);
+  // limpa a "sopa" de hexadecimais do original
+  const clean = d.replace(/,?\s*CDB:\s*[0-9a-f ]+/i, "").replace(/,?\s*Sense:\s*[0-9a-f/]+/i, "").replace(/Path\s+[0-9a-f]+,?/i, "")
+                 .replace(/(PD\s*)?[0-9a-f]*\s*\(e0x[0-9a-f]+\/s(\d+)\)/gi, "Slot $2").replace(/\s{2,}/g, " ").trim();
+  if (!title) title = clean || "(evento sem descrição)";
+  return {title, sev, slot, detail, clean, who: drv ? `${drv.vendor} ${drv.model} · SN ${drv.sn}` : ""};
+}
+
+function renderEventsCount() {
+  const c = S.events.filter(e => e.sev === "crit").length, w = S.events.filter(e => e.sev === "warn").length;
+  const el = $("#cntEv"); el.textContent = c ? c + " crít." : w ? w + " alert." : S.events.length;
+  el.className = "cnt" + (c ? " crit" : w ? " warn" : "");
+}
+function renderEvents() {
+  const all = S.events, q = S.evSearch.toLowerCase();
+  const n = s => all.filter(e => s === "all" || e.sev === s).length;
+  const list = all.filter(e => (S.evFilter === "all" || e.sev === S.evFilter) && (S.evSlot === "" || String(e.slot) === S.evSlot) &&
+    (!q || (e.title + " " + e.desc + " " + e.detail).toLowerCase().includes(q)));
+  const slots = [...new Set(all.map(e => e.slot).filter(s => s != null))].sort((a, b) => a - b);
+  const fmtT = e => e.time ? e.time.toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"}) : esc(e.timeS || "—");
+  const ic = {info: "ℹ️", warn: "⚠️", crit: "⛔"};
+  let h = `<div class="evbar">
+    <div class="seg">${[["all", "Todos"], ["info", "Info"], ["warn", "Alerta"], ["crit", "Crítico"]].map(([k, l]) => `<button data-evf="${k}" class="${S.evFilter === k ? "on" : ""}">${l}<span class="n">${n(k)}</span></button>`).join("")}</div>
+    <select class="inp" id="evSlot"><option value="">Todos os slots</option>${slots.map(s => `<option value="${s}" ${String(s) === S.evSlot ? "selected" : ""}>Slot ${s}</option>`).join("")}</select>
+    <input class="inp" id="evQ" placeholder="Buscar nos eventos…" value="${esc(S.evSearch)}" style="width:240px">
+    <label class="switch"><input type="checkbox" id="evRawChk" ${S.evShowRaw ? "checked" : ""}><span class="tg"></span>Texto original</label>
+    <div class="spacer"></div>
+    <span class="upd">${S.evSource === "demo" ? "⚠ eventos de EXEMPLO · " : ""}${all.length} eventos</span>
+    <button class="btn" data-act="evreload"><span class="spin">⟳</span> Recarregar eventos</button></div>`;
+  if (!list.length) h += `<div class="empty-msg">${all.length ? "Nenhum evento corresponde ao filtro." : "Nenhum evento carregado ainda."}</div>`;
+  else h += `<div class="evlist">${list.slice(0, 500).map(e => `<div class="ev ${e.sev}${S.evShowRaw ? " open" : ""}">
+      <div class="ic">${ic[e.sev]}</div><div class="tm">${fmtT(e)}</div>
+      <div><div class="tl">${esc(e.title)}</div><div class="ds">${esc([e.detail, e.who].filter(Boolean).join(" · ") || e.clean)}</div></div>
+      <div class="sq">#${esc(e.seq)}</div>
+      <div class="more">${esc(e.desc)}\n${Object.entries(e.data).filter(([k]) => S.evShowRaw || !/CDB|Sense/i.test(k)).map(([k, v]) => `${k}: ${v}`).join("\n")}\nCódigo ${esc(e.code)} · Classe ${e.cls}</div></div>`).join("")}</div>`;
+  $("#v-events").innerHTML = h;
+  const qEl = $("#evQ"); qEl.oninput = () => { S.evSearch = qEl.value; const p = qEl.selectionStart; renderEvents(); const n2 = $("#evQ"); n2.focus(); n2.setSelectionRange(p, p); };
+  $("#evSlot").onchange = e => { S.evSlot = e.target.value; renderEvents(); };
+  $("#evRawChk").onchange = e => { S.evShowRaw = e.target.checked; renderEvents(); };
+}
+
+/* ---------------------------------------------------------- AÇÕES */
+async function doLocate(d) {
+  const start = !S.located.has(d.key);
+  if (S.mode === "static-demo") { start ? S.located.add(d.key) : S.located.delete(d.key); toast(start ? "🔦 LED piscando (simulado)" : "LED desligado (simulado)", `Slot ${d.slot}`, "ok"); renderAll(); return; }
+  S.busy.add(d.key); renderBays();
+  try {
+    const r = await post("/api/locate", {slot: d.slot, enclosure: d.enc, action: start ? "start" : "stop"});
+    if (r.located) S.located = new Set(r.located);
+    toast(r.ok ? (start ? `🔦 Slot ${d.slot}: LED piscando` : `Slot ${d.slot}: LED desligado`) : "Falha no locate", r.message || (r.simulated ? "simulado" : ""), r.ok ? "ok" : "err");
+  } catch (e) { toast("Falha no locate", e.message, "err"); }
+  finally { S.busy.delete(d.key); renderAll(); }
+}
+async function stopAll() {
+  for (const k of [...S.located]) { const d = Object.values(S.model.drives).find(x => x.key === k); if (d) await doLocate(d); else S.located.delete(k); }
+}
+
+function openModal(html, sm = false) { const m = $("#modal"); m.className = "modal" + (sm ? " sm" : ""); m.innerHTML = html; $("#ov").classList.add("on"); }
+function closeModal() { $("#ov").classList.remove("on"); }
+
+function modeModal(d) {
+  const toJ = d.state === "UGood", target = toJ ? "jbod" : "ugood", code = `SLOT ${d.slot}`;
+  const hba = /hba/i.test(S.model.ctrl.personality), sz = fmtSize(d.sizeBytes);
+  openModal(`<div class="mh"><h2>🔄 ${toJ ? "Converter para JBOD" : "Converter para UGood (não configurado)"} — Slot ${d.slot}</h2><button class="x" data-act="close">×</button></div>
+  <div class="mb">
+    <div class="kvt"><div class="row"><span class="a">Disco</span><span class="b">${esc(d.vendor)} ${esc(d.model)} · ${sz.n} ${sz.u}</span></div><div class="row"><span class="a">Número de série</span><span class="b">${esc(d.sn)}</span></div><div class="row"><span class="a">Estado atual → novo</span><span class="b">${esc(d.state)} → ${toJ ? "JBOD" : "UGood"}</span></div><div class="row"><span class="a">Comando</span><span class="b">perccli64 ${d.enc != null ? `/c0/e${d.enc}/s${d.slot}` : `/c0/s${d.slot}`} ${toJ ? "set jbod" : "set good force"}</span></div></div>
+    ${toJ ? `<div class="warnbox info">O disco passará a ser exposto diretamente ao Windows como disco físico (aparecerá no Gerenciamento de Disco).</div>`
+          : `<div class="warnbox crit"><b>⚠ Atenção — operação potencialmente destrutiva.</b><br>O disco <b>desaparecerá do Windows imediatamente</b>. Qualquer volume/partição nele ficará inacessível (programas que usam esse disco podem falhar). Se depois ele for usado em um RAID ou inicializado, <b>os dados serão perdidos</b>. Certifique-se de que não há dados em uso nele.</div>`}
+    ${hba ? `<div class="warnbox">A controladora está em <b>HBA-Mode</b>: neste modo todos os discos são expostos como JBOD e o firmware pode recusar a conversão. Se falhar, a mensagem da controladora será exibida.</div>` : ""}
+    ${d.simulated || S.mode !== "live" ? `<div class="warnbox info">Modo demonstração: nenhum comando real será enviado.</div>` : ""}
+    <p>Para confirmar, digite <b class="mono">${code}</b>:</p>
+    <input class="inp mono" id="confIn" autocomplete="off" style="width:100%;font-size:15px" placeholder="${code}">
+  </div>
+  <div class="mf"><button class="btn" data-act="close">Cancelar</button><button class="btn ${toJ ? "primary" : "danger"}" id="confBtn" disabled>${toJ ? "Converter para JBOD" : "Converter para UGood"}</button></div>`, true);
+  const inp = $("#confIn"), btn = $("#confBtn");
+  setTimeout(() => inp.focus(), 50);
+  inp.oninput = () => btn.disabled = inp.value.trim().toUpperCase() !== code;
+  inp.onkeydown = e => { if (e.key === "Enter" && !btn.disabled) btn.click(); };
+  btn.onclick = async () => {
+    closeModal();
+    if (S.mode === "static-demo") { S.overrides[d.key] = toJ ? "JBOD" : "UGood"; d.state = S.overrides[d.key]; d.simulated = true; d.health = driveHealth(d); toast("Alteração simulada", `Slot ${d.slot} → ${d.state}`, "ok"); renderAll(); return; }
+    S.busy.add(d.key); renderBays();
+    try { const r = await post("/api/mode", {slot: d.slot, enclosure: d.enc, target, confirm: inp.value.trim()}); toast(r.ok ? `Slot ${d.slot} → ${toJ ? "JBOD" : "UGood"}` : "A controladora recusou", r.message || "", r.ok ? "ok" : "err"); }
+    catch (e) { toast("Operação recusada", e.message, "err"); }
+    finally { S.busy.delete(d.key); await loadStatus(true); }
+  };
+}
+
+function detailsModal(d) {
+  const sz = fmtSize(d.sizeBytes), h = d.health;
+  const det = {};
+  for (const [k, v] of Object.entries(d.det || {})) if (v && typeof v === "object" && !Array.isArray(v)) det[k.replace(/^Drive \/c\d+(\/e\d+)?\/s\d+\s*/, "")] = v;
+  const pol = {...(det["Policies/Settings"] || d.pol)}; delete pol["Port Information"];
+  const inqAscii = String(d.inq || "").trim().split(/\s+/).map(x => parseInt(x, 16)).map(c => c >= 32 && c < 127 ? String.fromCharCode(c) : "·").join("");
+  openModal(`<div class="mh"><h2>🔍 Slot ${d.slot} — ${esc(d.vendor)} ${esc(d.model)}</h2><span class="tag state-${h.idle ? "idle" : STATE_INFO[d.state]?.[1] || "warn"}">${esc(h.label)}</span><button class="x" data-act="close">×</button></div>
+  <div class="mb">
+    ${h.reasons.length ? `<div class="warnbox ${h.level === "crit" ? "crit" : ""}">${h.reasons.map(esc).join("<br>")}</div>` : `<div class="warnbox info">✔ Nenhum problema de saúde detectado. ${d.other ? `(${d.other} "Other Error" — normalmente resets de link/barramento, não crítico)` : ""}</div>`}
+    <div class="grid2">
+      ${kvTable("Resumo", {"Slot": d.slot, "Enclosure": d.enc ?? "— (direct-attached)", "Device ID": d.did, "Estado": `${d.state} — ${h.desc}`, "Capacidade": `${sz.n} ${sz.u} (${trim(d.sizeRaw)})`, "Interface / Mídia": `${d.intf} ${d.med}`, "Velocidade do disco": fmtSpeed(d.devSpeed), "Velocidade negociada": fmtSpeed(d.linkSpeed), "Setor": d.sesz, "Rotação": d.spin === "U" ? "Girando (Up)" : d.spin === "D" ? "Parado (Down)" : d.spin, "Certificado Dell": d.certified})}
+      ${kvTable("Saúde (S.M.A.R.T. / SAS)", {"Temperatura": d.temp != null ? `${d.temp} °C` : "—", "Media Error Count": d.media, "Other Error Count": d.other, "Predictive Failure Count": d.pred, "Alerta S.M.A.R.T.": d.smart, "Shield Counter": d.shield, ...Object.fromEntries(Object.entries(det.State || d.st).filter(([k]) => !/Media Error|Other Error|Predictive|S.M.A.R.T|Shield|Temperature/.test(k)))})}
+      ${kvTable("Atributos do dispositivo", det["Device attributes"] || d.attr)}
+      ${kvTable("Políticas / configurações", pol, true)}
+    </div>
+    ${d.ports.length ? `<div class="sec"><h3>Portas SAS</h3><table class="t"><thead><tr><th>Porta</th><th>Status</th><th>Velocidade</th><th>Endereço SAS</th></tr></thead><tbody>${d.ports.map(p => `<tr><td class="m">${esc(p.Port)}</td><td class="${/active/i.test(p.Status) ? "ok" : ""}">${esc(p.Status)}</td><td class="m">${esc(p.Linkspeed)}</td><td class="m">${esc(p["SAS address"])}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${d.inq ? `<div class="sec"><h3>Inquiry Data</h3><div class="inq">${esc(inqAscii)}\n\n${esc(trim(d.inq))}</div></div>` : ""}
+  </div>
+  <div class="mf"><button class="btn" id="cpJson">📋 Copiar JSON</button><button class="btn" data-act="locate" data-slot="${d.slot}">🔦 ${S.located.has(d.key) ? "Parar LED" : "Piscar LED"}</button><button class="btn primary" data-act="close">Fechar</button></div>`);
+  $("#cpJson").onclick = () => navigator.clipboard.writeText(JSON.stringify({summary: d.row, ...d.det}, null, 2)).then(() => toast("Copiado", "JSON do disco na área de transferência", "ok"));
+}
+
+function toast(title, msg, kind = "") {
+  const t = document.createElement("div"); t.className = "toast " + kind; t.innerHTML = `<b>${esc(title)}</b>${esc(msg || "")}`;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), kind === "err" ? 9000 : 4500);
+}
+
+/* ---------------------------------------------------------- EVENTOS DE UI */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act],[data-view],[data-evf],[data-role-user],[data-mrng],[data-mflt],[data-mser]");
+  if (e.target === $("#ov")) return closeModal();
+  if (!el) { const ev = e.target.closest(".ev"); if (ev) ev.classList.toggle("open"); return; }
+  if (el.dataset.roleUser) { changeUserRole(el.dataset.roleUser, el.dataset.roleVal); return; }
+  if (el.dataset.mrng) { loadMetrics(true, el.dataset.mrng); return; }
+  if (el.dataset.mflt) { S.metrics.filter = el.dataset.mflt; renderMetrics(); return; }
+  if (el.dataset.mser) {
+    const id = el.dataset.mser;
+    if (S.metrics.hiddenSeries.has(id)) S.metrics.hiddenSeries.delete(id); else S.metrics.hiddenSeries.add(id);
+    renderMetrics();
+    return;
+  }
+  if (el.dataset.view) {
+    S.view = el.dataset.view;
+    $$(".tab").forEach(t => t.classList.toggle("on", t === el));
+    $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + S.view));
+    if (S.model) {
+      if (S.view === "metrics") { loadMetrics(false); renderMetrics(); }
+      if (S.view === "ctrl") renderCtrl();
+      if (S.view === "events") renderEvents();
+      if (S.view === "users") { loadUsers(false); renderUsers(); }
+    }
+    return;
+  }
+  if (el.dataset.evf) { S.evFilter = el.dataset.evf; renderEvents(); return; }
+  const a = el.dataset.act, d = el.dataset.slot != null ? S.model?.drives?.[el.dataset.slot] : null;
+  if (a === "close") closeModal();
+  else if (a === "locate" && d) { if ($("#ov").classList.contains("on")) closeModal(); doLocate(d); }
+  else if (a === "mode" && d) modeModal(d);
+  else if (a === "details" && d) detailsModal(d);
+  else if (a === "stopall") stopAll();
+  else if (a === "evreload") { el.classList.add("spinning"); loadEvents(true); }
+  else if (a === "usersreload") { el.classList.add("spinning"); loadUsers(true); }
+  else if (a === "mreload") { el.classList.add("spinning"); loadMetrics(true); }
+  else if (a === "mcollect") { el.disabled = true; collectMetricsSample().finally(() => { el.disabled = false; }); }
+});
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const u = $("#loginUser").value.trim(), p = $("#loginPass").value;
+  const btn = $("#loginBtn"), err = $("#loginErr");
+  btn.disabled = true; btn.textContent = "Autenticando…"; err.classList.remove("on");
+  try {
+    const r = await post("/api/auth/login", {username: u, password: p});
+    if (r.token) sessionStorage.setItem("perc_token", r.token);
+    S.auth.authenticated = true;
+    S.auth.username = r.username;
+    S.auth.role = r.role || "operator";
+    S.auth.superAdmin = !!r.superAdmin;
+    hideLoginModal();
+    updateAuthUI();
+    toast("Bem-vindo, " + r.username, "Sessão iniciada como " + (r.role === "admin" ? "Administrador" : "Operador"), "ok");
+    await loadStatus(true);
+    loadUsers(false);
+  } catch (ex) {
+    err.textContent = ex.message || "Falha ao autenticar.";
+    err.classList.add("on");
+  } finally {
+    btn.disabled = false; btn.textContent = "Entrar no Painel";
+  }
+};
+$("#logoutBtn").onclick = async () => {
+  try { await post("/api/auth/logout", {}); } catch {}
+  sessionStorage.removeItem("perc_token");
+  S.auth.authenticated = false;
+  updateAuthUI();
+  showLoginModal("Sessão encerrada com segurança.");
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); if (e.key === "F5" && S.auth.authenticated) { e.preventDefault(); loadStatus(true); } });
+$("#refreshBtn").onclick = () => { if (S.auth.authenticated) loadStatus(true); else showLoginModal(); };
+$("#autoChk").onchange = e => { S.auto = e.target.checked; S.countdown = REFRESH_S; $("#cdLbl").textContent = S.auto ? REFRESH_S + "s" : "off"; };
+setInterval(() => {
+  if (!S.auto || !S.auth.authenticated || document.hidden || S.loading || $("#ov").classList.contains("on") || $("#loginOv").classList.contains("on")) return;
+  S.countdown--; $("#cdLbl").textContent = S.countdown + "s";
+  if (S.countdown <= 0) loadStatus(false);
+  if (S.view === "events" && Date.now() - S.evLoadedAt > EVENTS_REFRESH_S * 1000) loadEvents(false);
+}, 1000);
+const hv = location.hash.slice(1); if (["bays", "metrics", "events", "ctrl", "users"].includes(hv)) $(`.tab[data-view="${hv}"]`)?.click();
+checkAuthAndStart();
+</script>
+</body>
+</html>
